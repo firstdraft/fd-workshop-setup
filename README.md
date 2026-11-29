@@ -114,7 +114,7 @@ Build your own idea. No idea yet? Step 9 has a family social network you can bui
    ```text
    For the First Draft workshop, help me build a social network for just my family. It should work and look like Instagram so that it's familiar.
    ```
-10. Sign in to First Draft if Claude asks. If you reach a username and password prompt, ask your instructor.
+10. Sign in with GitHub and approve the code from your agent if First Draft asks.
     Claude looks up how similar apps work and asks a few questions, one at a time. Answer in your own words
     or say "you pick". You can also say "make the rest of the decisions for me".
 11. A few minutes in, Claude tells you what First Draft will and won't build. If it can build only part of your
