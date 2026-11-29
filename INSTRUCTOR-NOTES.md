@@ -363,11 +363,9 @@ Symptoms and their fixes, including this rehearsal's, are in
   `render-workspace`. Tested against a stubbed `render` (one, several, none,
   already set) and, read-only, against a real signed-in CLI (v2.22.0, which
   has the same `workspace set|current` and `workspaces -o json` as v2.28.0).
-- First Draft's sign-in pages are behind the pre-alpha username and password
-  (HTTP basic auth). Attendees ask the instructor; the skill tells them a
-  username-and-password box appears and never handles the values. Current
-  browsers do not show the "First Draft pre-alpha" realm text in that box,
-  so the skill also describes it as a "Sign in" box for firstdraft.com.
+- Earlier rehearsals used a shared First Draft password. Attendees now
+  sign in with GitHub, see the terms and privacy notice if prompted, and
+  approve the device code.
 - 2026-10-03 rehearsal on a Mac, acting as an attendee's agent (compile,
   GitHub, Render and Neon, Revyl Android and iOS, one iteration), changed the
   app-session notes:
@@ -517,10 +515,10 @@ Symptoms and their fixes, including this rehearsal's, are in
    `/maintain-app`), and that the sign-in skill's `allowed-tools` lets the
    helper scripts run without permission prompts (the rule syntax is a best
    guess).
-9. **First Draft device sign-in with the workshop credential:** the basic-auth
-   box appears once, then GitHub, then the device approval from
-   `login.sh start firstdraft`, and `login.sh wait firstdraft` passes the
-   check.
+9. **First Draft device sign-in:** `login.sh start firstdraft` gives the
+   attendee a link and code. They sign in with GitHub, respond to the
+   agreement if shown, and approve the matching code.
+   `login.sh wait firstdraft` passes the check.
 10. **Render workspace and GitHub app on a fresh Render account:**
     `render-workspace.sh` sets the only workspace, and installing the Render
     GitHub app from GitHub's page links it to that Render account.
