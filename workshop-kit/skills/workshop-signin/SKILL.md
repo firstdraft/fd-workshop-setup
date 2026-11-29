@@ -218,18 +218,13 @@ to upgrade.
 
 ### 5. First Draft (`firstdraft`)
 
-First Draft is what they will use to plan and build their app in this
-workshop. It is in pre-alpha, so its pages are behind a username and
-password that the attendee gets from their instructor. Before you start
-the sign-in, tell them what they will see:
+Before starting the First Draft sign-in, tell them what they will see:
 
-1. Their browser asks for a username and password: this is the **First Draft
-   pre-alpha** sign-in (the box itself usually just says "Sign in" and
-   firstdraft.com). They ask their instructor for the username and password
-   and type them themselves. **Never** ask for, type, or repeat them. If the
-   box refuses them, get the instructor.
-2. GitHub may ask them to sign in to First Draft: they approve.
-3. First Draft asking them to approve the sign-in for this laptop: they
+1. If they are signed out, choose **Sign in with GitHub** and follow
+   GitHub's authorization.
+2. First Draft may show its Terms of Service and Privacy Notice. The
+   attendee reads and responds to them.
+3. First Draft asks them to approve the sign-in for this laptop: they
    check that the page shows the code you showed them, approve, then tell
    you. First Draft may also ask whether their coding agent may send it
    reports about the code it generates: that is their choice, and they can
