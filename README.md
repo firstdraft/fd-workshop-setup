@@ -128,31 +128,32 @@ Build your own idea. No idea yet? Step 9 has a family social network you can bui
     ```
     Open `http://localhost:3000` in your browser. If your app has sign-in, use the demo login Claude shows you.
     Try each thing your app lets people do.
-13. Save your work to GitHub:
+### Publish to GitHub
+
+13. Ask your agent to prepare GitHub and publish the app:
     ```text
     Commit the app and push it to a new private repository on my GitHub account. Give me the link.
     ```
-    Pushing also starts GitHub building your iPhone and Android apps. That takes about five minutes, so carry on.
+    The agent uses the kit's GitHub steps to check your login and Git identity before its first commit and your
+    SSH key before publishing. If GitHub asks you to approve a code in your browser, sign in with the account
+    that should own the repository. Your first push starts the build for the iPhone and any other native client
+    you chose.
+
+### Deploy and preview
+
 14. Put your app on the internet:
     ```text
-    Deploy this app to Render's free plan with a Neon database. Give me the link when it's live.
+    Walk me through First deploy in DEPLOY.md. Help me put this app on Render Free with a Neon Free database.
     ```
-    Claude will ask you to create a Render workspace for this app first, so each app gets its own free hours.
-    The first deploy takes a few minutes. Your live app starts with no data: the sample data is only on your laptop.
-    Sign up on the live app to try it: you are signed in right away. "Forgot password" emails are not sent until an
-    email provider is set up.
-
-    ![In Render, click the workspace name at the top left, then New Workspace. Choose the free Hobby plan and name it after your app.](images/render-new-workspace.png)
+    Create the Neon project and choose a Render Hobby workspace. Authorize the private repository and create
+    the Blueprint in Render's dashboard. Enter the Neon connection as `DATABASE_URL` and any other settings
+    your app needs in the Blueprint's private fields. Once it deploys, open the app and try one task.
 15. Try your app on a phone, in your browser:
     ```text
-    Show me the Android app in Revyl.
-    ```
-    Then:
-    ```text
-    Now show me the iPhone app.
+    Help me preview the iPhone app in Revyl using IOS_PREVIEW.md.
     ```
     The link opens a phone in your browser. If Revyl asks you to sign in, use the account you set up for preview.
-    Inside your app, sign in with the same demo login as on your laptop.
+    Stop the preview after trying it. If you chose Android as well, preview it separately.
 16. Make it yours. Ask for one change at a time, then try it on your laptop. Some ideas, with the examples swapped
     for your own:
     ```text

@@ -34,6 +34,18 @@ provider's private fields. Keep values out of chat, command output, and Git.
 - Do not run `bin/ci` while the web app is running: its setup step reinstalls JavaScript packages and stops the
   JavaScript watcher. Stop the web app, run `bin/ci`, then start the web app again as above.
 
+## First commit and GitHub push
+- Before recording the compiled baseline, run `bash ~/.workshop/auth.sh check github`. If GitHub needs a login,
+  run `bash ~/.workshop/login.sh start github`. Show the returned link and code. After the user approves,
+  run `bash ~/.workshop/login.sh wait github`. Verify the signed-in account is the one they intend to use.
+- Run `bash ~/.workshop/auth.sh check git-identity`. If its check fails, run `bash ~/.workshop/git-identity.sh`
+  to set the workshop's Git name and GitHub no-reply email before committing.
+- When the user asks to publish, run `bash ~/.workshop/auth.sh check github-ssh-key`. If the kit's key is missing
+  from GitHub, add its public half with `gh ssh-key add ~/.ssh/id_ed25519.pub --title "workshop-$(hostname)"`. If GitHub
+  asks for the `admin:public_key` scope, use `bash ~/.workshop/login.sh start github-refresh` and
+  `bash ~/.workshop/login.sh wait github-refresh` after the user approves, then retry the upload and check.
+  If GitHub reports the key is already in use, show the error and let the user choose how to proceed.
+
 ## Photo and file uploads (Cloudinary)
 - For an app with uploads, follow its README. The user can set `CLOUDINARY_URL` directly in the app's private
   `.env.development.local`. If they already set it there, use it as is. If they previously saved it through

@@ -132,9 +132,8 @@ set up by an earlier kit, it also removes that kit's separate First Draft
 CLI package.
 
 **CONFIGURE**: run `configure.ps1` (no questions). It sets git defaults,
-creates an SSH key and trusts github.com. Their git name and email are set
-later from their GitHub account, and the SSH key is uploaded then too, when
-they sign in to GitHub.
+creates an SSH key and trusts github.com. The app session uses the kit's
+GitHub steps to set Git identity and check the key before publishing.
 
 **HANDOFF**: the last step here.
 1. Run `verify.ps1`. On `NOT READY`, use the troubleshooting table below and
@@ -281,8 +280,8 @@ replaces, and the handoff removes that kit's link to their skill.
 
 **CONFIGURE**: run `configure` (no questions). It sets git defaults, creates
 an SSH key if they do not have one (an existing key is kept) and trusts
-github.com. Their git name and email are set later from their GitHub
-account, for workshop projects only, when they sign in to GitHub.
+github.com. The app session uses the kit's GitHub steps to set Git identity
+for workshop projects and check the key before publishing.
 
 **HANDOFF**:
 1. Run `verify`. On `NOT READY`, use the troubleshooting table and do not

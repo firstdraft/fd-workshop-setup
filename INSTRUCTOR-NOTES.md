@@ -70,17 +70,16 @@ The handoff also writes a block of notes for the app sessions into Ubuntu's
 every Claude session in Ubuntu loads that file without being asked:
 - the web app started as `RAILS_DEVELOPMENT_HOSTS=.trycloudflare.com bin/dev`
   (in the background, stdin closed), so the preview tunnel can reach it;
+- the kit's GitHub login, no-reply Git identity, and SSH key checks before
+  the first commit and push;
 - native preview with Revyl from WSL (GitHub builds the apps, one
   `cloudflared` quick tunnel per attendee, the Revyl browser sign-in for the
   Viewer link, the Render URL as the fallback `--server`);
-- a short Render deploy recipe: a Neon PostgreSQL 18 project from `neonctl`
-  and its direct connection string (never a claimable database, never
-  pooled), `bin/rails secret`, `--confirm` on every `render` command, the
-  `render services create` flags and environment variables, and polling
-  `render deploys list` until live;
-- photo and file uploads: `cloudinary.sh install .` puts the saved
-  Cloudinary key in the app's `.env.development.local`, and the deploy
-  sources the saved file into `render services create`.
+- the generated dashboard deploy with Render Free and an external Neon Free
+  database, with a command-line path on request;
+- photo and file uploads: enter the Cloudinary key directly in the app's
+  private environment or Render's private prompt. If a participant has
+  already saved a key through the kit, the helper can copy it locally.
 
 A re-run replaces the block between its marker lines and leaves the rest of
 the file alone. The check only looks for the block, so a laptop that already
