@@ -52,11 +52,11 @@ the skill.
 - **Revyl says "Concurrency limit reached", or the helper says a preview session already exists.** The last phone is
   still shutting down. Wait 15 to 30 seconds, run `bin/<platform> preview revyl stop` again (or stop it on the Revyl
   dashboard under Sessions), then retry. Ignore the upgrade hint.
-- **A photo upload fails with `KeyError: key not found: "CLOUDINARY_URL"`.** On the laptop: in the app folder, run
-  `bash ~/.workshop/cloudinary.sh install .`, then restart the web app. If it prints `MISSING`, the attendee runs
-  `/workshop-signin` in a new session first (it redoes only what is missing). On the live app: the Render service was
-  created without the key, so delete it (`render services delete <service-id> --confirm`) and create it again with
-  the same Neon project.
+- **A photo upload fails with `KeyError: key not found: "CLOUDINARY_URL"`.** If the attendee saved the key with the
+  kit, run `bash ~/.workshop/cloudinary.sh install .` in the app folder. Otherwise, open the Cloudinary step in the
+  reviewed Project's **Setup** list and have them enter `CLOUDINARY_URL` in the app's private `.env.development.local`.
+  Restart the local web app. For the live app, have them set the key in the Render service's private **Environment**
+  settings, then redeploy that service.
 - **`cloudinary.sh save` keeps printing `INVALID`.** It wants three copies from the API Keys page, in this order: the
   copy button by **API environment variable**, the **API Key**, then the **API Secret** from the same row, shown
   with its eye button first (dots or stars are not the secret).

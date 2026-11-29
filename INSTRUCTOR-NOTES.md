@@ -25,12 +25,12 @@ check-status -> ENABLE_VIRTUALIZATION -> prepare-bios (BitLocker suspend, reboot
              -> DONE                  -> attendee opens a WSL session
 
 Claude Desktop, WSL session (WSL > Ubuntu-24.04 > /home/appdev/<app>):
-/workshop-signin -> GitHub (+ git name/email from the account, SSH key upload),
-                    Render (+ CLI workspace, Render GitHub app), Neon,
-                    Cloudinary (key saved from the clipboard), Revyl (+ browser sign-in),
-                    First Draft (device code)
-new WSL session  -> /create-full-stack-app <app idea>
+/create-full-stack-app <workshop app idea> -> review the Plan and open Project Setup
+                                           -> set up providers as each step needs them
 ```
+
+On either platform, `/workshop-signin` is available if the attendee asks
+to do the full walkthrough first.
 
 WSL sessions in Claude Desktop use the Desktop app's Claude sign-in. (An
 earlier version of these notes said WSL sessions do not support plugins; the
@@ -119,7 +119,7 @@ setup.sh status -> INSTALL_HOMEBREW -> Terminal window: Homebrew's installer (+ 
                 -> CONFIGURE        -> configure.sh (an existing SSH key is kept)
                 -> HANDOFF          -> verify, ask projects folder (~/appdev) and app name, handoff
                 -> DONE             -> quit and reopen Claude Desktop, new Local session in <folder>/<app>
-                                       (/workshop-signin, then /firstdraft:create-full-stack-app)
+                                       (/firstdraft:create-full-stack-app <workshop app idea>)
 ```
 
 A Mac's Local sessions load plugins, so there the `firstdraft` tools step

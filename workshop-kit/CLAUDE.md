@@ -158,12 +158,11 @@ attendee opens themselves. Walk them through it, one step at a time:
    longer while Claude sets itself up inside Ubuntu.)
 3. With the **folder picker**, choose `/home/appdev/<name>` (their app
    folder), and click **Trust** when asked.
-4. Type **/workshop-signin** and press Enter. Claude helps them sign in to
-   GitHub, Render, Neon, Cloudinary, Revyl and First Draft. Sign-in pages
-   open in their browser by themselves.
-5. When that Claude says they are all signed in, they start one more new
-   session the same way (WSL > Ubuntu-24.04 > their app folder, now under
-   recent folders) and tell Claude what they want to build.
+4. Type **/create-full-stack-app** followed by what they want to build for
+   the First Draft workshop. Claude helps them sign in to First Draft if
+   needed, then plans the app and opens the reviewed Project's Setup list.
+   Set up each provider when it is needed. If the attendee explicitly wants
+   the full sign-in walkthrough first, they can type **/workshop-signin**.
 
 If "WSL" is missing from the environment picker or the session will not
 start (for example "the device is managed"), get the instructor.
@@ -314,12 +313,12 @@ at once, because the first one closes this chat:
    environment picker.
 3. With the **folder picker**, choose the projects folder they chose, then
    `<name>` (the path `handoff` printed), and click **Trust** when asked.
-4. Type **/workshop-signin** and press Enter. Claude helps them sign in to
-   GitHub, Render, Neon, Cloudinary, Revyl and First Draft. Sign-in pages
-   open in their browser by themselves.
-5. When that Claude says they are all signed in, they start one more new
-   session the same way (Local, their app folder, now under recent folders)
-   and tell Claude what they want to build.
+4. Type **/firstdraft:create-full-stack-app** followed by what they want to
+   build for the First Draft workshop. Claude helps them sign in to First
+   Draft if needed, then plans the app and opens the reviewed Project's
+   Setup list. Set up each provider when it is needed. If the attendee
+   explicitly wants the full sign-in walkthrough first, they can type
+   **/workshop-signin**.
 
 ### Troubleshooting on a Mac
 

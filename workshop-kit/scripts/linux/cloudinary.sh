@@ -193,7 +193,6 @@ check() {
 
 install_into_app() {
     local dir=$1 line target tmp status
-    line=$(saved_line) || { echo "MISSING: no Cloudinary key is saved. Have the attendee run /workshop-signin in a new session (it redoes only what is missing), then run this again."; return 1; }
     [ -f "$dir/config/application.rb" ] || { echo "[FAIL] $dir is not a Rails app folder"; return 1; }
     # bin/lint-env rejects keys that the app's .env.example does not mention,
     # and only apps with uploads mention CLOUDINARY_URL.
@@ -201,6 +200,10 @@ install_into_app() {
         echo "NOT NEEDED: this app has no photo or file uploads, so it does not read CLOUDINARY_URL. Nothing was written."
         return 0
     fi
+    line=$(saved_line) || {
+        echo "MISSING: no Cloudinary key is saved. Open the Cloudinary step in the reviewed Project's Setup list and enter CLOUDINARY_URL in the app's private .env.development.local."
+        return 1
+    }
     if git -C "$dir" rev-parse --is-inside-work-tree >/dev/null 2>&1 \
         && ! git -C "$dir" check-ignore -q .env.development.local; then
         echo "[FAIL] Git does not ignore $dir/.env.development.local, so the key could be committed. Nothing was written."
