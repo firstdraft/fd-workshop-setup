@@ -25,12 +25,12 @@ check-status -> ENABLE_VIRTUALIZATION -> prepare-bios (BitLocker suspend, reboot
              -> DONE                  -> attendee opens a WSL session
 
 Claude Desktop, WSL session (WSL > Ubuntu-24.04 > /home/appdev/<app>):
-/workshop-signin -> GitHub (+ git name/email from the account, SSH key upload),
-                    Render (+ CLI workspace, Render GitHub app), Neon,
-                    Cloudinary (key saved from the clipboard), Revyl (+ browser sign-in),
-                    First Draft (device code)
-new WSL session  -> /create-full-stack-app <app idea>
+/create-full-stack-app <workshop app idea> -> review the Plan and open Project Setup
+                                           -> set up providers as each step needs them
 ```
+
+On either platform, `/workshop-signin` is available if the attendee asks
+to do the full walkthrough first.
 
 WSL sessions in Claude Desktop use the Desktop app's Claude sign-in. (An
 earlier version of these notes said WSL sessions do not support plugins; the
@@ -70,17 +70,16 @@ The handoff also writes a block of notes for the app sessions into Ubuntu's
 every Claude session in Ubuntu loads that file without being asked:
 - the web app started as `RAILS_DEVELOPMENT_HOSTS=.trycloudflare.com bin/dev`
   (in the background, stdin closed), so the preview tunnel can reach it;
+- the kit's GitHub login, no-reply Git identity, and SSH key checks before
+  the first commit and push;
 - native preview with Revyl from WSL (GitHub builds the apps, one
   `cloudflared` quick tunnel per attendee, the Revyl browser sign-in for the
   Viewer link, the Render URL as the fallback `--server`);
-- a short Render deploy recipe: a Neon PostgreSQL 18 project from `neonctl`
-  and its direct connection string (never a claimable database, never
-  pooled), `bin/rails secret`, `--confirm` on every `render` command, the
-  `render services create` flags and environment variables, and polling
-  `render deploys list` until live;
-- photo and file uploads: `cloudinary.sh install .` puts the saved
-  Cloudinary key in the app's `.env.development.local`, and the deploy
-  sources the saved file into `render services create`.
+- the generated dashboard deploy with Render Free and an external Neon Free
+  database, with a command-line path on request;
+- photo and file uploads: enter the Cloudinary key directly in the app's
+  private environment or Render's private prompt. If a participant has
+  already saved a key through the kit, the helper can copy it locally.
 
 A re-run replaces the block between its marker lines and leaves the rest of
 the file alone. The check only looks for the block, so a laptop that already
@@ -119,7 +118,7 @@ setup.sh status -> INSTALL_HOMEBREW -> Terminal window: Homebrew's installer (+ 
                 -> CONFIGURE        -> configure.sh (an existing SSH key is kept)
                 -> HANDOFF          -> verify, ask projects folder (~/appdev) and app name, handoff
                 -> DONE             -> quit and reopen Claude Desktop, new Local session in <folder>/<app>
-                                       (/workshop-signin, then /firstdraft:create-full-stack-app)
+                                       (/firstdraft:create-full-stack-app <workshop app idea>)
 ```
 
 A Mac's Local sessions load plugins, so there the `firstdraft` tools step

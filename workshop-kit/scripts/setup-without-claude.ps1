@@ -81,7 +81,7 @@ while ($true) {
             Write-Host 'All done! Next, in Claude Desktop:' -ForegroundColor Green
             Write-Host "  1. In the Code tab, start a new session and open the environment picker."
             Write-Host "  2. Under WSL, choose $DistroName, then the folder $appDir, and trust it."
-            Write-Host '  3. Type  /workshop-signin  and press Enter.'
+            Write-Host '  3. Type /create-full-stack-app followed by what you want to build for the First Draft workshop.'
             Read-Host 'Press Enter to close this window'
             exit 0
         }

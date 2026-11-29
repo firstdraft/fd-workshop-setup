@@ -42,4 +42,5 @@ if ($result.ExitCode -ne 0) {
 
 Write-Output ''
 Write-Output "DONE: /home/$LinuxUser/$AppName is ready. The attendee now opens a WSL session in Claude Desktop:"
-Write-Output "  New session > environment picker > WSL > $DistroName > folder /home/$LinuxUser/$AppName > Trust > type /workshop-signin"
+Write-Output "  New session > environment picker > WSL > $DistroName > folder /home/$LinuxUser/$AppName > Trust"
+Write-Output '  Type /create-full-stack-app followed by what you want to build for the First Draft workshop.'

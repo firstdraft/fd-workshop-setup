@@ -268,7 +268,8 @@ handoff() {
         || { echo ""; echo "STOPPED: the handoff is not complete (see [FAIL] above)."; return 1; }
     echo ""
     echo "DONE: $apps_dir/$name is ready. The attendee now quits and reopens Claude Desktop, then opens a Local session:"
-    echo "  New session > Local > folder $apps_dir/$name > Trust > type /workshop-signin"
+    echo "  New session > Local > folder $apps_dir/$name > Trust"
+    echo '  Type /firstdraft:create-full-stack-app followed by what you want to build for the First Draft workshop.'
 }
 
 case "${1:-}" in

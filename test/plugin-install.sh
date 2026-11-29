@@ -10,7 +10,8 @@
 #     other First Draft package, and handoff.sh links both of its Skills;
 #   - on both, an earlier kit's First Draft packages go, and
 #     ~/.workshop/firstdraft.sh runs the plugin's CLI, or says in one line
-#     what to do when it finds none.
+#     what to do when it finds none;
+#   - Cloudinary setup checks whether the app uses uploads before asking for a key.
 # It runs on Linux, which handoff.sh's Ubuntu path needs, with Node.js and
 # Python 3; a stand-in uname makes the Mac path. From the repository's root:
 #
@@ -233,6 +234,39 @@ expect "the handoff stops at a folder of the attendee's own in a link's place" \
 expect "and leaves what is in it alone" \
     test "$(cat "$home/.claude/skills/maintain-app/maintain-app")" = mine
 
+
+echo "== Cloudinary app setup"
+home=$(new_home cloudinary)
+log=$work/cloudinary.log
+non_app=$work/non-app
+app=$work/app
+mkdir -p "$non_app" "$app/config/initializers"
+out=$(run "$home" Linux "$log" bash "$kit/scripts/linux/cloudinary.sh" install "$non_app" 2>&1)
+result=$?
+expect "a folder without a Rails app is rejected before looking for credentials" test "$result" -eq 1
+expect "the error identifies the missing app" grep -Fq 'is not a Rails app folder' <<<"$out"
+touch "$app/config/application.rb"
+out=$(run "$home" Linux "$log" bash "$kit/scripts/linux/cloudinary.sh" install "$app" 2>&1)
+result=$?
+expect "an app without uploads needs no key" test "$result" -eq 0
+expect "the output says no Cloudinary setup is needed" grep -q '^NOT NEEDED:' <<<"$out"
+refute "the no-upload app keeps its .env absent" test -e "$app/.env.development.local"
+
+touch "$app/config/initializers/cloudinary.rb"
+out=$(run "$home" Linux "$log" bash "$kit/scripts/linux/cloudinary.sh" install "$app" 2>&1)
+result=$?
+expect "an upload app needs a key" test "$result" -eq 1
+expect "the missing key points to Cloudinary in the reviewed Project's Setup list" \
+    grep -q "^MISSING: .*Cloudinary step in the reviewed Project's Setup list" <<<"$out"
+refute "the missing-key hint omits the full walkthrough" grep -q '/workshop-signin' <<<"$out"
+
+mkdir -p "$home/.workshop"
+printf '%s\n' 'CLOUDINARY_URL=cloudinary://fixtureKey:fixtureSecret@fixtureCloud' > "$home/.workshop/cloudinary.env"
+out=$(run "$home" Linux "$log" bash "$kit/scripts/linux/cloudinary.sh" install "$app" 2>&1)
+result=$?
+expect "a previously saved key installs as before" test "$result" -eq 0
+expect "the app's private env contains the saved key" cmp -s "$home/.workshop/cloudinary.env" "$app/.env.development.local"
+refute "the installed key stays out of output" grep -q 'fixtureSecret' <<<"$out"
 
 echo
 if [ "$failures" -eq 0 ]; then echo "All checks passed."; else echo "$failures failed."; fi

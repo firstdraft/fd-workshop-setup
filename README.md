@@ -9,7 +9,7 @@ browser.
 Plan on:
 
 - **Setting up your laptop:** 20 to 60 minutes. It takes longer if your laptop needs to restart.
-- **Signing in to your accounts:** about 20 minutes.
+- **Setting up the services your app needs:** allow about 20 minutes during the workshop.
 - **Building, launching and previewing your app:** about 45 minutes, or longer for a bigger idea.
 
 ## Part 1: Set up your laptop
@@ -57,13 +57,7 @@ Plan on:
    choose. Never choose Dropbox, iCloud Drive (including Desktop and Documents, if iCloud syncs them), Google Drive
    or another synced folder: syncing damages your app's files, and GitHub is your backup.
 
-## Part 2: Sign in to your accounts
-
-When you first try to sign in to First Draft, you'll hit a username/password wall. Ask your instructor for that.
-
-Every service in this part has a free plan, and the free plan is all you need for the workshop. Some sites make
-it hard to find, or push a paid trial first: don't be fooled. Look for **Free**, **Hobby**, or a way to skip the
-upgrade.
+## Part 2: Open your project
 
 6. Open a new session in Claude Desktop, in your project's folder.
 
@@ -82,24 +76,10 @@ upgrade.
    ![Click your home folder in the sidebar, then the projects folder you chose in step 5, here appdev.](images/mac-home-folder.png)
 
    ![Inside appdev, select your project's folder, here firstdraft-workshop, then click Open.](images/mac-project-folder.png)
-7. Type `/workshop-signin` and press Enter. Claude signs you in to the services your app uses, **one at a time, in
-   the order below**. For each one, Claude opens its page in your browser and copies any code you need to your
-   clipboard. Sign up or approve there, then come back and tell Claude you're done. **Wait for Claude to ask before
-   you start the next one.**
-   - **GitHub** stores your app's code. Claude also sets the name and email on your commits and adds your laptop's
-     key to GitHub, so it can save your work there without a password.
-   - **Render** puts your app on the internet.
-   - **Neon** runs your app's database on the internet.
-   - **Cloudinary** stores the photos people upload to your app. It has nothing to approve: after you sign up,
-     Claude opens its **API Keys** page and asks you to copy the three things marked below, one at a time and in
-     order. Tell Claude after each copy; Claude saves each one from your clipboard without showing it.
+7. Click **Trust** if Claude asks. Keep the session open for Part 3.
 
-     ![Cloudinary's API Keys page. Copy 1, the API environment variable, with its copy button; 2, the API Key; 3, the API Secret, after clicking the eye to show it.](images/cloudinary-api-keys.png)
-   - **Revyl** shows your iPhone and Android app on a phone in your browser.
-   - **First Draft** plans and builds your app. This is where the username and password wall appears: ask your
-     instructor.
-
-   When Claude says you're all signed in, go on to Part 3.
+   If you want the full sign-in walkthrough ahead of time, type `/workshop-signin`. Afterward, open a new session
+   in the same app folder before starting Part 3.
 
 ## Part 3: Build your app
 
@@ -120,63 +100,60 @@ Build your own idea. No idea yet? Step 9 has a family social network you can bui
    **Mac users:** your project folder is in the projects folder from step 5.
 
    When Claude builds your app, it moves these materials into `.firstdraft/design` inside the project folder.
-9. Open a new session in your project folder, as in step 6.
-
-   **Windows users:** remember to choose `WSL` &rarr; `Ubuntu-24.04`.
-
-   **Mac users:** keep `Local`.
-
-   Then describe your idea in a sentence or two, after First Draft's command. **Windows users:** the command is
+9. In your project's session, describe your workshop idea after First Draft's command. **Windows users:** the command is
    `/create-full-stack-app`:
    ```text
-   /create-full-stack-app A place for my book club to pick the next book and vote on meeting dates. Read the materials in this folder first.
+   /create-full-stack-app For the First Draft workshop, help my book club vote on its next book and meeting dates. Read the materials in this folder first.
    ```
    **Mac users:** the command is `/firstdraft:create-full-stack-app`:
    ```text
-   /firstdraft:create-full-stack-app A place for my book club to pick the next book and vote on meeting dates. Read the materials in this folder first.
+   /firstdraft:create-full-stack-app For the First Draft workshop, help my book club vote on its next book and meeting dates. Read the materials in this folder first.
    ```
    Leave out the last sentence if you didn't bring any materials, and paste a Claude Design handoff after your
    idea. No idea yet? Type your command, then this:
    ```text
-   Help me build a social network for just my family. It should work and look like Instagram so that it's familiar.
+   For the First Draft workshop, help me build a social network for just my family. It should work and look like Instagram so that it's familiar.
    ```
-10. Claude first looks up how similar apps work, then asks a few questions, one at a time. Answer in your own words,
-    or say "you pick". At any point you can say "make the rest of the decisions for me".
+10. Sign in to First Draft if Claude asks. If you reach a username and password prompt, ask your instructor.
+    Claude looks up how similar apps work and asks a few questions, one at a time. Answer in your own words
+    or say "you pick". You can also say "make the rest of the decisions for me".
 11. A few minutes in, Claude tells you what First Draft will and won't build. If it can build only part of your
     idea, that's expected: continue with what it builds, or switch to the family social network from step 9. Then
-    Claude shows you a summary of the plan. Change anything you like: it's your app. When it looks right, approve
-    it. Building takes about a minute.
+    Claude shows you the reviewed Plan and opens its **Setup** tab. Go through the list with Claude and set up
+    each service when your app needs it. Choose free or Hobby plans. Enter credentials in the provider's private
+    fields or in your app's private environment. When the Plan looks right, tell Claude to build it.
 12. Start the web app:
     ```text
     Start the web app.
     ```
     Open `http://localhost:3000` in your browser. If your app has sign-in, use the demo login Claude shows you.
     Try each thing your app lets people do.
-13. Save your work to GitHub:
+### Publish to GitHub
+
+13. Ask your agent to prepare GitHub and publish the app:
     ```text
     Commit the app and push it to a new private repository on my GitHub account. Give me the link.
     ```
-    Pushing also starts GitHub building your iPhone and Android apps. That takes about five minutes, so carry on.
+    The agent uses the kit's GitHub steps to check your login and Git identity before its first commit and your
+    SSH key before publishing. If GitHub asks you to approve a code in your browser, sign in with the account
+    that should own the repository. Your first push starts the build for the iPhone and any other native client
+    you chose.
+
+### Deploy and preview
+
 14. Put your app on the internet:
     ```text
-    Deploy this app to Render's free plan with a Neon database. Give me the link when it's live.
+    Walk me through First deploy in DEPLOY.md. Help me put this app on Render Free with a Neon Free database.
     ```
-    Claude will ask you to create a Render workspace for this app first, so each app gets its own free hours.
-    The first deploy takes a few minutes. Your live app starts with no data: the sample data is only on your laptop.
-    Sign up on the live app to try it: you are signed in right away. "Forgot password" emails are not sent until an
-    email provider is set up.
-
-    ![In Render, click the workspace name at the top left, then New Workspace. Choose the free Hobby plan and name it after your app.](images/render-new-workspace.png)
+    Create the Neon project and choose a Render Hobby workspace. Authorize the private repository and create
+    the Blueprint in Render's dashboard. Enter the Neon connection as `DATABASE_URL` and any other settings
+    your app needs in the Blueprint's private fields. Once it deploys, open the app and try one task.
 15. Try your app on a phone, in your browser:
     ```text
-    Show me the Android app in Revyl.
+    Help me preview the iPhone app in Revyl using IOS_PREVIEW.md.
     ```
-    Then:
-    ```text
-    Now show me the iPhone app.
-    ```
-    The link opens a phone in your browser. If Revyl asks you to sign in, use the same account as before. Inside your
-    app, sign in with the same demo login as on your laptop.
+    The link opens a phone in your browser. If Revyl asks you to sign in, use the account you set up for preview.
+    Stop the preview after trying it. If you chose Android as well, preview it separately.
 16. Make it yours. Ask for one change at a time, then try it on your laptop. Some ideas, with the examples swapped
     for your own:
     ```text
