@@ -300,26 +300,36 @@ Symptoms and their fixes, including this rehearsal's, are in
   the skill started with the device code. The check looked for
   `https://firstdraft.com` in `~/.config/firstdraft/credentials.json`, and
   the Install phase required a separate First Draft CLI 0.8.1 or newer.
-- Revyl CLI pin: v0.1.133, bumped from v0.1.109 on 2026-10-03. It waits up
-  to 35 minutes for a busy device queue (v0.1.109 gave up after 2) and no
-  longer reports success for a stop the server did not confirm. The
-  installer and the helper's flags are unchanged. Laptops set up earlier
-  fail the `revyl` check, so `check-status` sends them to INSTALL_TOOLS,
-  which installs v0.1.133; v0.1.109 still works on a laptop that is not
-  re-run.
-  - `tools.sh install revyl` on Ubuntu 24.04 (container): checksum
-    verified, then the check passed.
-  - Rehearsed on the owner's Mac with the official v0.1.133 macOS binary
-    (checksum verified) and a free Revyl organization, against the
-    rehearsal app's Render URL. Android started in 24 seconds (uploaded
-    build reused) and showed the app; stop; iOS started in 30 seconds and
-    showed the app; stop; then Android, stop, and Android again. No
-    "Concurrency limit reached".
-  - v0.1.133's stop prints `"stopped": false, "stop_requested": true` and
-    exits 0 while the device shuts down; the session left
-    `revyl device list` 13 to 15 seconds later. An Android start 5 seconds
-    after the iOS stop was refused by the helper ("a preview session already
-    exists") until then.
+- Revyl CLI pin: v0.2.116, bumped from v0.1.133 on 2026-11-30. That day
+  Revyl's API still accepted v0.1.133: a fresh sign-in worked, and so did
+  listing apps, builds and devices. But its responses to every version from
+  0.1.94 to 0.1.214 announce that 0.1.215 will soon be required, without a
+  date, and v0.1.133 is older than the CLI's warning about that, so it
+  would stop working without notice. The installer, the commands and flags
+  the helper runs, and the JSON fields it reads are unchanged. Laptops set
+  up earlier fail the `revyl` check, so `check-status` sends them to
+  INSTALL_TOOLS, which installs v0.2.116; v0.1.133 works on a laptop that
+  is not re-run until Revyl requires 0.1.215.
+  - `tools.sh install revyl` on Ubuntu 24.04 (containers, arm64 and amd64)
+    and on the owner's Mac (a throwaway home folder): checksum verified,
+    then the check passed. Over v0.1.133, the check failed until
+    `install revyl` replaced it.
+  - The generated iPhone helper's Revyl steps against v0.2.116 on the
+    owner's Mac: doctor, app lookup, reuse of an uploaded build, start
+    (ready within 10 seconds), status and stop. The stop now waits for the
+    device to shut down, about 12 seconds here, and prints
+    `"stopped": true`; `revyl device list` was empty right after it, so the
+    next start is not refused. Android was not run.
+  - `login.sh start revyl` and `auth.sh check revyl` against v0.2.116's
+    real output, signed out and signed in. Its link now carries `utm_`
+    parameters after the code, and `login.sh` still finds it.
+  - (History: v0.1.133, from 2026-10-03, waited up to 35 minutes for a busy
+    device queue, where v0.1.109 gave up after 2. Its stop printed
+    `"stopped": false, "stop_requested": true` and exited 0 while the device
+    shut down; the session left `revyl device list` 13 to 15 seconds later,
+    and the helper refused a start until then. The rehearsal on the owner's
+    Mac started Android in 24 seconds and iOS in 30, with no "Concurrency
+    limit reached".)
 - The Neon skills installer writes to `./.claude/skills` in the folder it
   runs from, so the script runs it from `~` (user-wide skills). It also
   leaves `~/skills-lock.json` behind.

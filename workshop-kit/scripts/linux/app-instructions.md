@@ -72,9 +72,11 @@ provider's private fields. Keep values out of chat, command output, and Git.
   create their own organization. For a Revyl CLI sign-in, use `bash ~/.workshop/login.sh start revyl`, let
   the user approve in the browser, then run `bash ~/.workshop/login.sh wait revyl`.
 - One Revyl device at a time, and stop it as soon as the user is done looking: `bin/<platform> preview revyl stop`.
-  Stop output with `"stop_requested": true` and `"stopped": false` is normal: the device takes about 15 seconds to
-  shut down. Wait until `revyl device list --json` prints `[]` before starting another device; the helper refuses
-  while one is listed. An `"error"` key or a non-zero exit means the stop failed: run it again.
+  The stop waits up to 30 seconds for the device to shut down and prints `"stopped": true` once it has. Output
+  with `"stop_requested": true` and `"stopped": false` means it is still shutting down: run the stop again.
+  `"already_stopped": true` means no device was running. Wait until `revyl device list --json` prints `[]` before
+  starting another device; the helper refuses while one is listed. An `"error"` key or a non-zero exit means the
+  stop failed: run it again.
 - "Concurrency limit reached" means the previous device is still shutting down. Wait 15-30 seconds, run the stop
   again (or have the user stop it on the Revyl dashboard under Sessions), then retry. Check the user's Revyl
   allowance before starting another device.
