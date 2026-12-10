@@ -50,7 +50,7 @@ while ($true) {
             $code = Invoke-Step 'prepare-bios.ps1' $arguments
             if ($code -eq 0) { Stop-Here 'If the lines above say the computer is restarting into the BIOS, change the setting there and run this again after Windows starts. If they say virtualization is already on, run this again now.' }
             if ($code -in 30, 31) { Stop-Here 'Could not restart into the BIOS automatically. See docs\BIOS-GUIDE.md for the manual route.' }
-            Stop-Here 'The BIOS step stopped before restarting (see above). Do not change BIOS settings.'
+            Stop-Here 'The BIOS step stopped before restarting (see above). Do not change BIOS settings. Run this again or ask the instructor for help.'
         }
         'INSTALL_WSL' {
             if ((Invoke-Step 'install-wsl.ps1') -ne 0) { Stop-Here 'Installing WSL failed. Please ask the instructor for help.' }

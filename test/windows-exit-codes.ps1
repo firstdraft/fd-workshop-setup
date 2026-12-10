@@ -106,8 +106,8 @@ exit ([int]$env:KIT_TEST_BIOS_CODE)
         foreach ($case in @(
             @{ Code = 0; Message = 'NOT NEEDED: virtualization is already turned on.'; Route = 'virtualization is already on, run this again now.' },
             @{ Code = 0; Message = 'RESTARTING INTO BIOS in 60 seconds.'; Route = 'change the setting there and run this again after Windows starts.' },
-            @{ Code = 10; Message = 'Permission was not granted'; Route = 'Do not change BIOS settings.' },
-            @{ Code = 21; Message = 'BitLocker could not be suspended'; Route = 'Do not change BIOS settings.' },
+            @{ Code = 10; Message = 'Permission was not granted'; Route = 'Do not change BIOS settings. Run this again or ask the instructor for help.' },
+            @{ Code = 21; Message = 'BitLocker could not be suspended'; Route = 'Do not change BIOS settings. Run this again or ask the instructor for help.' },
             @{ Code = 30; Message = 'No UEFI'; Route = 'See docs\BIOS-GUIDE.md for the manual route.' },
             @{ Code = 31; Message = 'Firmware restart failed'; Route = 'See docs\BIOS-GUIDE.md for the manual route.' }
         )) {
