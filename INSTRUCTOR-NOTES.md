@@ -237,6 +237,10 @@ Symptoms and their fixes, including this rehearsal's, are in
   updates, Ubuntu links both Skills from the plugin's package, and an earlier
   kit's packages go. Run it from the repository's root with
   `docker run --rm -v "$PWD":/repo:ro node:24-bookworm bash /repo/test/plugin-install.sh`.
+- The Windows setup workflow runs `test/windows-exit-codes.ps1` in Windows
+  PowerShell 5.1. It checks child output, BIOS routing in `Setup WSL without
+  Claude.cmd`, and the WSL and BIOS scripts' exit codes after an administrator
+  launch. The test uses stand-ins for installation, elevation and restarts.
 - On this PC (Windows 11 Home, WSL 2.7.14 already installed, no distros):
   `check-status` reported SETUP_UBUNTU; `setup-ubuntu` installed Ubuntu-24.04
   and created `appdev` on the first try; `check-status` then reported VERIFY;
