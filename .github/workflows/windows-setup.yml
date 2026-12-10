@@ -1,0 +1,26 @@
+name: Windows setup
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  exit-codes:
+    name: ${{ matrix.path }} (Windows PowerShell 5.1)
+    runs-on: windows-2025
+    timeout-minutes: 5
+    strategy:
+      fail-fast: false
+      matrix:
+        path: [Fallback, Elevation]
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Verify installer exit codes
+        shell: powershell
+        run: ./test/windows-exit-codes.ps1 -PathUnderTest ${{ matrix.path }}
