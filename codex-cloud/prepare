@@ -1,0 +1,61 @@
+#!/usr/bin/env bash
+# Run the private copy created by begin in a single-user Linux VM.
+set -euo pipefail
+umask 077
+cd "$(dirname "$0")"
+run=$PWD
+[[ $run =~ ^/workspace/fd-cloud\.[A-Za-z0-9]{8}$ && -f skill-ready ]] || { echo "Run the private copy made by codex-cloud/begin." >&2; exit 1; }
+exec 9>prepare.lock
+flock -n 9 || { echo "Preparation is already running for $run." >&2; exit 1; }
+if [[ -e activate ]]; then
+  echo "A database is already installed. Check $run/activate and $run/db status." >&2
+  exit 1
+fi
+install=$(mktemp -d "$run/install.XXXXXXXX")
+cd "$install"
+mkdir ruby node
+case $(uname -m) in
+  x86_64)
+    rb=x86_64; arch=x64
+    node_hash=4f2b175a6d53a5c617a80dba2676238a0688cef28c6da4eba35c7d844e66fcfb
+    ruby_hash=d3d209d2369105c59423c838e9c9942e65ebf491ba4a4f8da5dfaea6c2fce5c2
+    pg_hash=0b7fc353709292f0b24548caf18fc98af0642efdc79ccedd5393c938a1439351 ;;
+  aarch64)
+    rb=arm64; arch=arm64
+    node_hash=6e51a2ada00f0011cc266f65d98922b403d7ad88f809ca2aa615a5fe1ce6e86c
+    ruby_hash=7fc0d41eeb2224105a9ec6d4376f6e3d0cf84889eb5e65916f3876ccb234e4f2
+    pg_hash=868fa4b5ba951657a346f7054ac4d3f1b1e20df7f845b4cb56d4c969b78c582f ;;
+  *) echo "Unsupported architecture: $(uname -m)" >&2; exit 2 ;;
+esac
+fetch() {
+  curl --proto '=https' --proto-redir '=https' --retry 2 --max-time 120 -fsSL "$1" -o "$2"
+  echo "$3  $2" | sha256sum -c -
+}
+fetch "https://nodejs.org/dist/v24.22.3/node-v24.22.3-linux-$arch.tar.xz" node.tar.xz "$node_hash"
+tar -xJf node.tar.xz -C node --strip-components=1
+export PATH="$install/node/bin:$install/ruby/bin:$PATH"
+test "$(node -v)" = v24.22.3 || { echo "Expected Node 24.22.3." >&2; exit 1; }
+test "$(npm -v)" = 11.19.1 || { echo "Expected npm 11.19.1." >&2; exit 1; }
+fetch "https://github.com/jdx/ruby/releases/download/4.0.10-2/ruby-4.0.10.${rb}_linux.tar.gz" ruby.tgz "$ruby_hash"
+tar -xzf ruby.tgz -C ruby --strip-components=1
+ruby -e 'abort "Expected Ruby 4.0.10." unless RUBY_VERSION == "4.0.10"'
+fetch "https://registry.npmjs.org/@embedded-postgres/linux-$arch/-/linux-$arch-18.7.0-beta.19.tgz" postgres.tgz "$pg_hash"
+db=$(mktemp -d /workspace/fd-pg.XXXXXXXX)
+tar -xzf postgres.tgz -C "$db" --strip-components=1
+node "$db/scripts/hydrate-symlinks.js"
+"$db/native/bin/postgres" --version
+if (( EUID == 0 )); then
+  owner=postgres
+  if ! id postgres >/dev/null 2>&1; then owner=nobody; fi
+  chown -R "$owner" "$db"
+fi
+cat > "$install/activate" <<EOF
+export PATH="$install/node/bin:$install/ruby/bin:\$PATH"
+export BUNDLE_PATH="$install/bundle" npm_config_cache="$install/npm"
+unset DATABASE_URL DB_HOST DB_USERNAME DB_PASSWORD DB_PORT PGDATABASE PGHOSTADDR PGSERVICE PGSERVICEFILE PGOPTIONS PGPASSWORD PGSSLMODE
+export PGHOST="$db" PGPORT=5432 PGUSER=fd
+EOF
+cp "$run/db" .
+bash db init
+mv "$install/activate" "$run/activate"
+echo "Ready. Source $run/activate and start PostgreSQL with bash $run/db start."
