@@ -10,8 +10,11 @@ For an existing app skip the interview and [resume work](#return-to-an-existing-
 
 1. Ask the first product question now. Start with the last time the problem came up.
    Continue the conversation during setup and sign-in.
-2. Check that you can clone the learner's private repository. For a new app expect an
-   empty repository or just its README. Preserve all work.
+2. Use the learner's existing checkout or clone their private repository using its GitHub
+   HTTPS clone URL. If Git asks for a username, check access to that repository through
+   the connected GitHub integration and retry the clone URL ending in `.git`.
+   Check the branch and any existing commit. For a new app expect an empty repository or just its
+   README. Preserve all work.
 3. Run `bash /absolute/path/to/codex-cloud/begin` from this kit once. Use the single
    absolute directory it prints as `run` in **each** new shell. Start
    `bash "$run/prepare" >"$run/prepare.log" 2>&1` as a background task. This installs
@@ -91,7 +94,9 @@ Use the parent directory of the marker from this app's setup as `run`. Confirm w
 runtime belongs to the app before sourcing anything. If only an old database remains
 under `/workspace/fd-pg.*`, investigate before starting another.
 
-With the same runtime, source `$run/activate` in each app shell. Check
+If `$run/activate` is missing, check the preparation task and its `$run/prepare.log`.
+Wait for a running task. If it exited early, run `bash "$run/prepare"` again in that
+same runtime. Once it succeeds, source `$run/activate` in each app shell. Check
 `bash "$run/db" status` and start the database if stopped. Restart only missing processes,
 preserve the records and [reopen the app](#let-the-learner-try-it).
 
