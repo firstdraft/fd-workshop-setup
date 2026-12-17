@@ -1,8 +1,8 @@
 # Try your app in Codex Cloud
 
-Codex runs your web app in the cloud and can give you a `firstdraft.build` link to open in
-your own browser. You need access to Codex Cloud and a First Draft account enabled to publish
-previews. Codex Cloud Desktop also gives you a private way to try the app.
+Codex runs your web app in the cloud. If your First Draft account has preview publishing
+enabled, Codex can give you a `firstdraft.build` link to open in your own browser.
+Codex Cloud Desktop also gives you a private way to try the app.
 
 ## Start a project
 
@@ -10,10 +10,12 @@ previews. Codex Cloud Desktop also gives you a private way to try the app.
    **Private**, then click **Create repository**. You can also [create a private repository
    on GitHub](https://github.com/new) and add a README. This is where you'll keep the code.
 2. Open [ChatGPT](https://chatgpt.com/) on your computer. Start a new chat in
-   **Cloud → Default environment**. You need access to Codex Cloud, its Desktop and your
-   new GitHub repository. If asked, connect GitHub and select that repository.
-3. With the First Draft starter, tell Codex the repository and the problem you want to solve.
-   For example, “In OWNER/REPO, help our school newspaper keep track of incoming story tips.”
+   **Cloud → Default environment**. If asked, connect GitHub and give Codex access to the
+   repository you just created.
+3. With the First Draft starter, tell Codex what you want to improve. If the chat opened without
+   your repository selected, include its GitHub URL. For example, “Open GITHUB-URL and follow
+   its AGENTS.md. Help our school newspaper keep track of incoming story tips.”
+   Replace GITHUB-URL with the address of your repository.
    If you started with just a README, paste this message, replacing the repository name and last sentence.
 
    ```text
