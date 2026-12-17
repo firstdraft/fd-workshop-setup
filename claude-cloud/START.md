@@ -74,8 +74,12 @@ bash "$run/db" start
 bin/setup --skip-server
 npm run build
 npm run build:css
-bundle exec rspec
 ```
+
+Before running specs, compare `google-chrome --version` and `chromedriver --version` if both commands are installed.
+When their major versions differ, run `SE_SKIP_DRIVER_IN_PATH=true bundle exec rspec` so Selenium selects a matching
+driver. Otherwise, run `bundle exec rspec`. Use the same choice for later spec runs in this VM.
+[Selenium Manager settings](https://www.selenium.dev/documentation/selenium_manager/#configuration)
 
 Complete the agreed work before sharing the preview. Follow **Temporary cloud preview** in the Skill, using a clean
 development workspace with sample data. Check for a running preview with
@@ -106,9 +110,10 @@ To stop the live link, from the original app and with the same `XDG_CONFIG_HOME`
 preview's Rails process and keeps the database and app files. Follow the Skill's recovery instructions for errors.
 Ending the session by itself can leave the link resumable.
 
-Use the Skill's **Leave a usable repository** guidance. Retain the submitted Plan and GapSet, approved Screen sources
-and app-owned continuation instructions. Keep private CLI state, credentials and unrelated files outside the commit.
-Show the learner the staged changes and push only when authorized. Verify the remote branch and commit.
+Use the Skill's **Leave a usable repository** guidance. Retain the submitted Plan, approved Screen sources, app-owned
+continuation instructions, and the original `.firstdraft/gaps.json`. The CLI uses that GapSet to match a fresh clone
+to its Compilation when publishing a new preview. Keep private CLI state, credentials and unrelated files outside the
+commit. Show the learner the staged changes and push only when authorized. Verify the remote branch and commit.
 
 ## Return to an existing app
 
