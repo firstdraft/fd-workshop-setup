@@ -1,0 +1,35 @@
+#!/usr/bin/env bash
+set -euo pipefail
+umask 077
+cd "$(dirname "$0")"
+[[ $(uname -s) == Linux ]] || { echo 'Run this in a new Codex Cloud Linux workspace.' >&2; exit 1; }
+node -e 'if (parseInt(process.versions.node) < 22) throw Error("First Draft needs Node 22 or newer")'
+[[ -d /workspace && -w /workspace ]] || { echo "Expected a writable /workspace on Codex Cloud." >&2; exit 1; }
+if git -C /workspace rev-parse --show-toplevel >/dev/null 2>&1; then
+  echo 'Use a fresh Default environment with repositories in separate folders under /workspace.' >&2
+  exit 1
+fi
+exec 9</workspace
+flock -n 9 || { echo 'Another setup is starting in /workspace.' >&2; exit 1; }
+for ready in /workspace/fd-cloud.*/skill-ready; do
+  if [[ -f "$ready" ]]; then
+    echo "First Draft already has a runtime here. Check ${ready%/*} before resuming." >&2
+    exit 1
+  fi
+done
+run=$(mktemp -d /workspace/fd-cloud.XXXXXXXX)
+cp prepare db "$run/"
+cd "$run"
+mkdir plugin config
+curl --proto '=https' --proto-redir '=https' --retry 2 --max-time 60 -fsSL \
+  'https://registry.npmjs.org/@firstdraft.com/claude-code/-/claude-code-0.14.3.tgz' -o plugin.tgz
+echo '6fc57707d8f0487b9ec107c28b89a615798aa7cf0fc7aa8cae6b7d2a1cb2e833  plugin.tgz' | sha256sum -c - >&2
+tar -xzf plugin.tgz -C plugin --strip-components=1
+export XDG_CONFIG_HOME="$run/config" NODE_USE_ENV_PROXY=1
+test -s plugin/skills/create-full-stack-app/SKILL.md
+test "$(sh plugin/skills/create-full-stack-app/scripts/firstdraft.sh --version)" = 0.14.1 || {
+  echo "Expected CLI 0.14.1." >&2
+  exit 1
+}
+date -u +%FT%TZ >skill-ready
+echo "$run"

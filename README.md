@@ -1,6 +1,9 @@
 # First Draft workshop
 
-Everything happens in Claude Desktop's **Code** tab. You type a request, and Claude does the work.
+**Want to try your web app in a browser with Codex?** [Start in Codex Cloud](codex-cloud/README.md).
+You can try the app privately before deciding where to deploy it.
+
+The laptop walkthrough below uses Claude Desktop's **Code** tab. You type a request, and Claude does the work.
 
 **Can't install programs on this laptop, or prefer not to let Claude work on your own computer?** Follow the
 [Codespace guide](https://github.com/firstdraft/drawing-board#readme) instead. Everything there runs in your
