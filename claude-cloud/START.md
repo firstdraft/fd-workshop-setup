@@ -11,7 +11,9 @@ For a compiled app, [resume work](#return-to-an-existing-app).
 1. Ask the first product question in chat now. Ask what happened the last time the problem came up, or follow up on a
    concrete choice they already mentioned. Keep asking and answering during setup and sign-in.
 2. Use the checkout Claude made for the selected repository and confirm its branch and `origin`. Expect the learner's
-   README for a new project. Preserve any existing work. [Get the kit](#get-the-kit) outside the learner's Git root.
+   README or the First Draft starter for a new project. Preserve any existing work. If the starter printed a
+   runtime path and started preparation, set `run` to that path and go to step 4. Otherwise
+   [get the kit](#get-the-kit) outside the learner's Git root.
 3. From the app root, run `bash /absolute/path/to/claude-cloud/begin`. It prints the private runtime path. Set `run`
    to that absolute path in each shell. Start `bash "$run/prepare" >>"$run/prepare.log" 2>&1` in a separate Bash
    background task. The task installs the runtime while you and the learner work on the app together. Save the task

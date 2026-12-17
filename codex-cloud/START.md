@@ -13,9 +13,11 @@ For an existing app skip the interview and [resume work](#return-to-an-existing-
 2. Use the learner's existing checkout or clone their private repository using its GitHub
    HTTPS clone URL. If Git asks for a username, check access to that repository through
    the connected GitHub integration and retry the clone URL ending in `.git`.
-   Check the branch and any existing commit. For a new app expect an empty repository or just its
-   README. Preserve all work.
-3. Run `bash /absolute/path/to/codex-cloud/begin` from this kit once. Use the single
+   Check the branch and any existing commit. A new app can contain the First Draft starter,
+   a README, or neither. Preserve the learner's files.
+3. If the starter printed a runtime path and started preparation, use that path as `run`
+   and go to step 4. Otherwise run `bash /absolute/path/to/codex-cloud/begin` from the app root.
+   Use the single
    absolute directory it prints as `run` in **each** new shell. Start
    `bash "$run/prepare" >"$run/prepare.log" 2>&1` as a background task. This installs
    Ruby, Node and PostgreSQL for this app. The Skill is already available.
@@ -63,9 +65,27 @@ including actual browser checks.
 
 ## Let the learner try it
 
-Check the port is free before starting. Reuse the right server if already running.
-For this private preview start stock Rails on loopback in a background task from the
-app root, with `run` set to the same directory.
+Use the Skill’s **Temporary cloud preview** procedure for an owner with preview publishing enabled.
+Explain that anyone with the link can use the app while the VM is awake. Use fictional data in a clean
+development checkout. From the app root, start a dedicated background task with `run` set to the
+original runtime. The Codex kit owns its PostgreSQL startup.
+
+```bash
+source "$run/activate"
+bash "$run/db" start
+unset FIRSTDRAFT_PREVIEW_RUNTIME
+export XDG_CONFIG_HOME="$run/config" NODE_USE_ENV_PROXY=1
+exec sh "$run/plugin/skills/create-full-stack-app/scripts/firstdraft.sh" preview
+```
+
+Read the `preview_url` receipt, verify the app, and give the learner a clickable **Open preview**
+link. Check that an invalid form keeps the user's input, then correct it, save, and reload.
+Keep the background task running. To bring the same link back, reuse the original configuration and
+workspace. To retire it, run `firstdraft_cli preview stop` in that configuration, confirm
+`stopped: true`, and end the original task. Preserve the database.
+
+If publishing is unavailable, explain why and offer the private Cloud Desktop. For that path, reuse
+the right local server if running, or start stock Rails on a free loopback port in a background task.
 
 ```bash
 source "$run/activate"
@@ -81,11 +101,13 @@ open the Desktop viewer. Tell the learner to choose
 **Summary → Desktop → Take over** and give them the name of the tab.
 Leave the app running. Wait for them to return control before using that browser again.
 
-Keep Rails on loopback. Skip HTTP Preview, public tunnels and changes to Rails framing,
-host, cookie and CSRF settings. The hosted card can discard a form's validation response.
-Rebuild changed assets and reload after edits. Report which checks actually passed.
-Show the intended Git diff and staged files before an authorized push, excluding private
-planning notes, screenshots, credentials and local state. Confirm the remote commit.
+Keep this private Rails server on loopback. The separate embedded Web preview can discard a form's
+validation response. Use the app's original host, cookie, framing and CSRF settings.
+
+For either preview, rebuild changed assets and reload after edits. Follow **Leave a usable repository**
+in the Skill. Keep the Plan and original `.firstdraft/gaps.json`, which the preview CLI uses to match
+a fresh clone to its Compilation. Show the intended Git diff before an authorized push, excluding
+private notes, credentials and local state. Confirm the remote commit.
 
 ## Return to an existing app
 
@@ -104,4 +126,6 @@ preserve the records and [reopen the app](#let-the-learner-try-it).
 On a fresh machine clone the saved app branch. Follow its own instructions. For an app
 matching the kit's tool versions, run `begin` and `prepare` as above and follow
 [Run the app](#run-the-app). A new development database starts with the app's sample data.
-You can develop an existing app without another interview, First Draft login or Compile.
+Use the existing app’s code and sample data to develop locally. If the owner wants a new live link,
+sign in with their enabled account and use the app’s original Compilation. Restoring a preview requires
+no new interview or Compile.
