@@ -31,8 +31,9 @@ Review the Screens, data and remaining work in First Draft. Tell Codex what to c
 When you're happy with the plan, ask it to build the app. After Codex opens your working
 app in Chrome, open **Summary → Desktop → Take over** in the chat. If Desktop is already
 open, just select **Take over**. If you see only the wallpaper, click the browser icon
-at the bottom and select the tab with your app's name. **Enter full view** gives you
-more room.
+at the bottom and select the tab with your app's name. If Chrome opens with a blank
+tab, enter `127.0.0.1:3000` in the address bar **inside Cloud Desktop**.
+**Enter full view** gives you more room.
 
 Try leaving a required field blank. Did the app explain what to fix and keep your other
 answers? Fix the field, save and reload. Does the record look the way you expect?

@@ -75,8 +75,9 @@ exec bin/rails server -b 127.0.0.1 -p 3000
 Open the working page at `http://127.0.0.1:3000` in shared Cloud Desktop Chrome.
 Check the exact journey in that browser, including a form error, correction, save
 and reload. Check the actual Desktop. A working browser tab can be hidden behind the
-wallpaper. Open Chrome from the dock if needed, select the app tab and verify it is
-visible. If available, open the Desktop viewer. Tell the learner to choose
+wallpaper. Open Chrome from the dock if needed. If the app has no tab, enter its
+loopback address in that Chrome window. Verify the app is visible. If available,
+open the Desktop viewer. Tell the learner to choose
 **Summary → Desktop → Take over** and give them the name of the tab.
 Leave the app running. Wait for them to return control before using that browser again.
 
