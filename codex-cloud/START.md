@@ -84,8 +84,9 @@ Keep the background task running. To bring the same link back, reuse the origina
 workspace. To retire it, run `firstdraft_cli preview stop` in that configuration, confirm
 `stopped: true`, and end the original task. Preserve the database.
 
-If publishing is unavailable, explain why and offer the private Cloud Desktop. For that path, reuse
-the right local server if running, or start stock Rails on a free loopback port in a background task.
+If publishing is unavailable, explain why and offer the private Cloud Desktop. Reuse this app's
+server if it is running. Otherwise start Rails in a background task. If another app uses port 3000,
+choose a free port and use it in both the command and the browser address below.
 
 ```bash
 source "$run/activate"
