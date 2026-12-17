@@ -1,5 +1,7 @@
 # First Draft workshop
 
+**Want a link to try your app from Claude Code on the web?** [Start in Claude Code on the web](claude-cloud/README.md).
+
 **Want to try your web app in a browser with Codex?** [Start in Codex Cloud](codex-cloud/README.md).
 You can try the app privately before deciding where to deploy it.
 

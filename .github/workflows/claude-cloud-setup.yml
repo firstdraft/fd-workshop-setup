@@ -1,0 +1,29 @@
+name: Claude Cloud setup
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'claude-cloud/**'
+      - 'test/claude-cloud.sh'
+      - '.github/workflows/claude-cloud-setup.yml'
+  pull_request:
+    paths:
+      - 'claude-cloud/**'
+      - 'test/claude-cloud.sh'
+      - '.github/workflows/claude-cloud-setup.yml'
+
+permissions:
+  contents: read
+
+jobs:
+  setup:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Verify the package integrity check and restart PostgreSQL
+        run: |
+          docker run --rm -v "$PWD":/kit:ro -u node node:24-bookworm bash /kit/test/claude-cloud.sh
