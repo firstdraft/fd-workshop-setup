@@ -9,7 +9,8 @@ and a First Draft account with the live preview trial enabled to publish a previ
 1. [Create a private GitHub repository](https://github.com/new) in your own account. Name it for your app, select
    **Private**, and add a README. This is where you'll keep your code.
 2. Open [Claude Code on the web](https://claude.ai/code). Connect GitHub if asked, give Claude access to the new private
-   repository, and select that repository in your cloud session.
+   repository, and select that repository in your cloud session. If the repository is missing, choose
+   **Repositories → Refresh list** and look again.
 3. Paste the message below. Replace the last sentence with the problem you want the app to solve.
 
    ```text
