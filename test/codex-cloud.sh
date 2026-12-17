@@ -10,14 +10,18 @@ cd app
 git init -q
 run=$(bash "$kit/begin")
 [[ -d "$run/config" && $(stat -c %a "$run") == 700 ]]
-if message=$(bash "$kit/begin" 2>&1); then
-  echo "Unexpected second runtime" >&2
+[[ $(bash "$kit/begin") == "$run" && $(<"$run/app-root") == "$PWD" ]]
+git init -q /workspace/other-app
+if message=$(cd /workspace/other-app && bash "$kit/begin" 2>&1); then
+  echo "Unexpected reuse of another app's runtime" >&2
   exit 1
 fi
 [[ "$message" == *"$run"* ]]
 export XDG_CONFIG_HOME="$run/config" NODE_USE_ENV_PROXY=1
 helper="$run/plugin/skills/create-full-stack-app/scripts/firstdraft.sh"
-sh "$helper" --version
+[[ $(sh "$helper" --version) == 0.14.2 ]]
+help=$(sh "$helper" preview --help)
+[[ "$help" == *'firstdraft preview stop'* ]]
 sh "$helper" generate uuid
 (
   flock -n 9
@@ -60,3 +64,7 @@ kill "$other"
 rm "$PGHOST/data/postmaster.pid"
 bash "$run/db" start
 [[ -S "$PGHOST/.s.PGSQL.$PGPORT" && -z $(git status --porcelain) ]]
+node --input-type=module - "$run/plugin/vendor/cli/src/preview-runtime.js" <<'JS'
+const { prepareDatabase } = await import(process.argv[2]);
+prepareDatabase(process.cwd());
+JS

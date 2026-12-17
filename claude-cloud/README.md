@@ -6,12 +6,14 @@ and a First Draft account with the live preview trial enabled to publish a previ
 
 ## Start a project
 
-1. [Create a private GitHub repository](https://github.com/new) in your own account. Name it for your app, select
-   **Private**, and add a README. This is where you'll keep your code.
+1. Use the prefilled GitHub link if First Draft gave you one. Check your account, app name and **Private**, then
+   click **Create repository**. You can also [create a private GitHub repository](https://github.com/new)
+   and add a README. This is where you'll keep your code.
 2. Open [Claude Code on the web](https://claude.ai/code). Connect GitHub if asked, give Claude access to the new private
    repository, and select that repository in your cloud session. If the repository is missing, choose
    **Repositories → Refresh list** and look again.
-3. Paste the message below. Replace the last sentence with the problem you want the app to solve.
+3. With the First Draft starter, tell Claude what you want to build. For example, “Help our school newspaper keep
+   track of incoming story tips.” If you started with just a README, paste the message below and replace the last sentence.
 
    ```text
    Help me build and try a web app with First Draft in the private GitHub repository I selected.
