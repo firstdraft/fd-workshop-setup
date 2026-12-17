@@ -2,6 +2,7 @@
 # Run in a fresh single-user Linux container as the session user.
 # Pass --published or an absolute path to the pinned release archive to check package installation too.
 set -euo pipefail
+[[ $(uname -s) == Linux ]] || { echo 'Run the Claude Cloud setup test in a fresh Linux container.' >&2; exit 1; }
 umask 077
 kit=$(cd "$(dirname "$0")/../claude-cloud" && pwd -P)
 app=$(mktemp -d "$HOME/firstdraft-app.XXXXXXXX")

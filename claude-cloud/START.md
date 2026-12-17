@@ -117,9 +117,11 @@ commit. Show the learner the staged changes and push only when authorized. Verif
 
 ## Return to an existing app
 
-Check the selected checkout, branch and pending changes. Read the app's `AGENTS.md` and README first. Recover any
-unfinished first-preview work from the app's checked-in continuation files and actual code and tests. Follow the
-Skill's **Resume the first preview** guidance. Local app work needs no First Draft sign-in or new Compile.
+Check the selected checkout, branch and pending changes. In a fresh VM, start from the saved GitHub branch the
+learner named, even if the new session opens on the repository's default branch. Preserve pending work. Read the
+app's `AGENTS.md` and README first. Recover unfinished first-preview work from its continuation files, code and
+tests. Follow the Skill's **Resume the first preview** guidance. Local app work needs no First Draft sign-in or
+new Compile.
 
 In the original VM, reuse the saved `run` path. If it is unknown, [get the kit](#get-the-kit) and run `begin` from the
 same Git checkout to recover it. If the app or VM stopped, source the original `activate`, check `bash "$run/db" status`,
@@ -127,8 +129,9 @@ and follow the preview steps above with the original configuration. Reuse an alr
 records and the original login. The same link can return if the original workspace and grant survived. A link retired
 with Stop cannot be reused.
 
-In a fresh VM, use the learner's saved branch. Follow the app's own runtime requirements. If its tool versions match
-the kit, `begin` and `prepare` can install a fresh local runtime. Run the app's normal setup to get its checked-in
-sample data. Explain which work was saved and which records or unpushed edits depended on the previous VM. If the
-learner wants a new live preview, use the existing app and its original Compilation, sign in as the authorized
-publisher, and follow the Skill to get a new link. Do not recompile an existing app to restore the preview.
+In a fresh VM, follow the app's own runtime requirements. If its tool versions match the kit, `begin` and `prepare`
+can install a fresh local runtime. Use the [app setup and spec commands](#run-and-verify-the-app) to load its
+checked-in sample data and choose the browser driver for this VM. Explain which work was saved and which records or
+unpushed edits depended on the previous VM. If the learner wants a new live preview, use the existing app and its
+original Compilation, sign in as the authorized publisher, and follow the Skill to get a new link. Do not recompile
+an existing app to restore the preview.
