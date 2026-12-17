@@ -53,11 +53,11 @@ files to your private repository. Verify the branch and commit on GitHub. A fres
 and project instructions that you pushed. The live link, local edits, and records you typed into the preview depend on
 the original workspace. Your app can recreate its checked-in sample data.
 
-For a new chat, select your app repository in [Claude Code on the web](https://claude.ai/code) and choose the branch
-you saved. Then paste this.
+For a new chat, select your app repository in [Claude Code on the web](https://claude.ai/code). Paste this message,
+replacing `YOUR-SAVED-BRANCH` with the branch name Claude verified on GitHub.
 
 ```text
-Help me reopen the First Draft app in the repository and branch I selected.
+Help me reopen the First Draft app in the repository I selected. My saved GitHub branch is YOUR-SAVED-BRANCH.
 Follow “Return to an existing app” at https://raw.githubusercontent.com/firstdraft/fd-workshop-setup/main/claude-cloud/START.md.
 Help me try the app again.
 ```
