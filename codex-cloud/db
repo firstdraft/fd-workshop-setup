@@ -13,11 +13,12 @@ if (( EUID == 0 )); then
   [[ "$owner" == postgres || "$owner" == nobody ]]
   as_db=(runuser -u "$owner" --)
 fi
-# After a VM restart pg_ctl can mistake a reused PID for this server.
+# pg_ctl trusts a live PID. Cloud Linux permits reading the command even when
+# the process's executable symlink is unavailable.
 if [[ -s data/postmaster.pid ]]; then
   read -r pid < data/postmaster.pid
   if [[ $pid =~ ^[1-9][0-9]*$ && -d /proc/$pid ]] &&
-     ! "${as_db[@]}" test "/proc/$pid/exe" -ef "$PWD/native/bin/postgres"; then
+     ! "${as_db[@]}" head -z -n 1 "/proc/$pid/cmdline" | grep -Fxzq -- "$PWD/native/bin/postgres"; then
     echo "PID $pid does not match this PostgreSQL installation. Check $db/data/postmaster.pid." >&2
     exit 1
   fi
