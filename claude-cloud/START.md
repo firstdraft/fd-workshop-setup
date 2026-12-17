@@ -93,11 +93,12 @@ tmux -S "$run/preview.sock" new-session -d -s firstdraft-preview -c "$PWD" \
   bash -c 'umask 077; exec sh "$1" preview >"$2" 2>&1' bash "$helper" "$run/preview.log"
 ```
 
-Check `$run/preview.log` for `preview_url` or a startup error. Verify representative app flows. Report any browser check
-you could not run. Give the learner a clickable **Open preview** link from the receipt. Anyone with the link can use
-the app while it is online, subject to the app's access rules. The trial applies to the account publishing the link.
-If the trial is unavailable, continue setup and local verification, then explain what remains. Keep the preview
-session running for the learner.
+Check `$run/preview.log` for `preview_url` or a startup error. When a receipt appears, check that the tmux session is
+still running. If a quick restart printed a receipt and then exited while the old preview was stopping, repeat the
+launch in the same runtime. Verify representative app flows. Report any browser check you could not run. Give the
+learner a clickable **Open preview** link from the receipt. Anyone with the link can use the app while it is online,
+subject to the app's access rules. The trial applies to the account publishing the link. If the trial is unavailable,
+continue setup and local verification, then explain what remains. Keep the preview session running for the learner.
 
 To stop the live link, from the original app and with the same `XDG_CONFIG_HOME` and Node environment, run
 `firstdraft_cli preview stop` as defined above. Once it confirms `stopped: true`, end the original preview process with
