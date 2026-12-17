@@ -78,24 +78,32 @@ bundle exec rspec
 ```
 
 Complete the agreed work before sharing the preview. Follow **Temporary cloud preview** in the Skill, using a clean
-development workspace with sample data. From the app root, start this directly in its own Claude Bash background task
-with `run` set to the original directory. Use the main conversation's Bash tool so the task can remain active after
-you reply.
+development workspace with sample data. Check for a running preview with
+`tmux -S "$run/preview.sock" has-session -t '=firstdraft-preview'`. Reuse it if the app is online. If the session is
+still running but the link stays offline, check the log. For a restart, end that session with `kill-session` as shown
+below, then start it again without retiring the link. From the app root, with `run` set to the original directory,
+launch the preview as follows. A dedicated tmux session keeps it running beyond Claude's Bash background command
+limit when the VM is awake.
 
 ```bash
 source "$run/activate"
 export XDG_CONFIG_HOME="$run/config" NODE_USE_ENV_PROXY=1 FIRSTDRAFT_PREVIEW_RUNTIME="$run"
-exec sh "$run/plugin/skills/create-full-stack-app/scripts/firstdraft.sh" preview
+helper="$run/plugin/skills/create-full-stack-app/scripts/firstdraft.sh"
+tmux -S "$run/preview.sock" new-session -d -s firstdraft-preview -c "$PWD" \
+  bash -c 'umask 077; exec sh "$1" preview >"$2" 2>&1' bash "$helper" "$run/preview.log"
 ```
 
-Wait for `preview_url` and verify representative app flows. Report any browser check you could not run. Give the
-learner a clickable **Open preview** link from the receipt. Anyone with the link can use the app while it is online,
-subject to the app's access rules. The trial applies to the account publishing the link. If the trial is unavailable,
-continue setup and local verification, then explain what remains. Keep the preview task running for the learner.
+Check `$run/preview.log` for `preview_url` or a startup error. Verify representative app flows. Report any browser check
+you could not run. Give the learner a clickable **Open preview** link from the receipt. Anyone with the link can use
+the app while it is online, subject to the app's access rules. The trial applies to the account publishing the link.
+If the trial is unavailable, continue setup and local verification, then explain what remains. Keep the preview
+session running for the learner.
 
 To stop the live link, from the original app and with the same `XDG_CONFIG_HOME` and Node environment, run
-`firstdraft_cli preview stop` as defined above. Confirm `stopped: true` before calling the link retired. Follow the
-Skill's recovery instructions for errors. Ending the background task by itself can leave the link resumable.
+`firstdraft_cli preview stop` as defined above. Once it confirms `stopped: true`, end the original preview process with
+`tmux -S "$run/preview.sock" kill-session -t '=firstdraft-preview'` if the session is still running. This closes the
+preview's Rails process and keeps the database and app files. Follow the Skill's recovery instructions for errors.
+Ending the session by itself can leave the link resumable.
 
 Use the Skill's **Leave a usable repository** guidance. Retain the submitted Plan and GapSet, approved Screen sources
 and app-owned continuation instructions. Keep private CLI state, credentials and unrelated files outside the commit.
