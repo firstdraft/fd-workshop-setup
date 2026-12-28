@@ -89,7 +89,16 @@ the skill.
   own GitHub connection (not yet tested): open https://github.com/apps/render/installations/new, or the workspace's
   GitHub settings on the Render dashboard, and connect it.
 - **The live app is empty.** Expected: sample data and demo logins are development-only. Attendees sign up there.
-- **The first CI run is red, or 20 or more Dependabot pull requests appear.** Harmless; ignore them.
+- **The first CI run is red.** Pause the deploy. Render can deploy a commit with failed checks when you create
+  the service. Open the failed check with the attendee. If the app's README lists the failing spec under
+  **Behavior to write**, ask the agent to finish that behavior and its tests. Investigate other failures too.
+  Don't skip examples to pass CI. With the attendee's approval, push the fix and recheck the new commit.
+- **Checks are missing or still running.** Wait. Immediately before creating the service, use **First deploy**
+  in the app's `DEPLOY.md` to check the newest commit on `main`. Require `ci success` and
+  `production-smoke success`. Every other check must show `success`, `neutral` or `skipped`. Keep `main`
+  unchanged until the service is set to wait for checks.
+- **Dependabot opens several pull requests.** Review those separately. A `Dependabot` check on the commit
+  you're deploying still counts.
 
 ## Setup and sign-in
 
