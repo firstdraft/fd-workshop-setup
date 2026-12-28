@@ -24,3 +24,7 @@ jobs:
       - name: Verify installer exit codes
         shell: powershell
         run: ./test/windows-exit-codes.ps1 -PathUnderTest ${{ matrix.path }}
+      - name: Check incomplete setup and retries
+        if: matrix.path == 'Fallback'
+        shell: powershell
+        run: ./test/windows-readiness.ps1

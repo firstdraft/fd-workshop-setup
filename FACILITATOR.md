@@ -102,6 +102,9 @@ the skill.
 
 ## Setup and sign-in
 
+- **A check stopped early or printed `STOP_INCOMPLETE`.** In the same kit, run `bash scripts/mac/setup.sh status`
+  on a Mac or `scripts/check-status.ps1` on Windows. If the check stops again, inspect that step with the
+  attendee. Wait for verification to exit successfully and print `RESULT: READY` before creating the app folder.
 - **A sign-up page (Revyl, Cloudinary) shows errors or a security check.** The venue network may be blocking it: have
   the attendee use a phone hotspot.
 - **The sign-in skill has no Cloudinary step, or shows `[FAIL] cloudinary: helper not installed`.** The laptop was set

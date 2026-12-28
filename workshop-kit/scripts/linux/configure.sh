@@ -88,12 +88,13 @@ check_all() {
     for item in $ITEMS; do
         run_check "$item" || missing=$((missing + 1))
     done
+    if [ "$1" = check ]; then echo "[CHECKED] $ITEMS"; fi
     return "$missing"
 }
 
 case "${1:-}" in
     check)
-        check_all
+        check_all "$1"
         ;;
     apply)
         for item in $ITEMS; do
@@ -105,7 +106,7 @@ case "${1:-}" in
                 exit 1
             fi
         done
-        check_all
+        check_all "$1"
         ;;
     *)
         echo "usage: configure.sh check all | configure.sh apply"

@@ -43,7 +43,7 @@ foreach ($component in $components) {
     $lines = @($install.Output -split "`n")
     $result = @($lines | Where-Object { $_ -match "^\[(PASS|FAIL)\] $([regex]::Escape($component.Name)):" }) | Select-Object -Last 1
     Set-Content -Path (Join-Path $LogDir ("tools-{0}-{1:yyyyMMdd-HHmmss}.log" -f $component.Name, (Get-Date))) -Value $install.Output -Encoding UTF8
-    if ($install.ExitCode -ne 0) {
+    if ($install.TimedOut -or $install.ExitCode -ne 0 -or !$result -or $result -notmatch '^\[PASS\] ') {
         if ($install.TimedOut) { Write-Output "[FAIL] $($component.Name): timed out after $timeout seconds" }
         Write-Output ($lines | Select-Object -Last 25)
         Write-Output ''

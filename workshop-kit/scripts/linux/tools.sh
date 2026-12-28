@@ -560,6 +560,7 @@ case "$action" in
             for component in $COMPONENTS; do
                 run_check "$component" || missing=$((missing + 1))
             done
+            echo "[CHECKED] $COMPONENTS"
             exit "$missing"
         fi
         run_check "$target"

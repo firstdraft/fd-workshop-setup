@@ -37,6 +37,7 @@ if [ "$(uname -s)" = Darwin ]; then
     if dscacheutil -q host -a name github.com | grep -q '^ip_address'; then pass "DNS works"; else fail "DNS lookup failed (no internet, VPN, or firewall)"; fi
 
     https_check
+    echo "[CHECKED] system"
     exit "$failures"
 fi
 
@@ -60,4 +61,5 @@ https_check
 
 if command -v cmd.exe >/dev/null; then pass "Can run Windows programs from Linux"; else warn "Windows programs are not on the Linux PATH"; fi
 
+echo "[CHECKED] system"
 exit "$failures"
