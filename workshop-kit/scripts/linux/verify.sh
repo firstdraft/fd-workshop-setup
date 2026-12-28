@@ -10,6 +10,15 @@ pass() { echo "[PASS] $1"; }
 warn() { echo "[WARN] $1"; }
 fail() { echo "[FAIL] $1"; failures=$((failures + 1)); }
 
+home_check() {
+    local probe
+    if [ -n "$HOME" ] && probe=$(mktemp "$HOME/.workshop-write-test.XXXXXXXX") && rm "$probe"; then
+        pass "Home folder $HOME is writable"
+    else
+        fail "Cannot write to $HOME"
+    fi
+}
+
 https_check() {
     if ! command -v curl >/dev/null; then
         warn "curl is not installed; skipped the HTTPS check"
@@ -29,7 +38,7 @@ if [ "$(uname -s)" = Darwin ]; then
     # tools.sh adds the tools to zsh's startup files.
     if [ "$(basename "${SHELL:-}")" = zsh ]; then pass "Login shell is zsh"; else fail "Login shell is '${SHELL:-}', expected zsh"; fi
 
-    if cd ~ && touch .workshop-write-test && rm .workshop-write-test; then pass "Home folder $HOME is writable"; else fail "Cannot write to $HOME"; fi
+    home_check
 
     free_kb=$(df -Pk "$HOME" | awk 'NR==2 {print $4}')
     if [ "$free_kb" -ge 5242880 ]; then pass "$((free_kb / 1048576)) GB free"; else fail "Only $((free_kb / 1048576)) GB free (need 5)"; fi
@@ -46,7 +55,7 @@ if [ "$VERSION_ID" = "24.04" ]; then pass "Ubuntu $VERSION_ID"; else fail "Ubunt
 
 if [ "$(whoami)" = "appdev" ]; then pass "Running as appdev"; else fail "Running as $(whoami), expected appdev"; fi
 
-if cd ~ && touch .workshop-write-test && rm .workshop-write-test; then pass "Home folder $HOME is writable"; else fail "Cannot write to $HOME"; fi
+home_check
 
 if sudo -n true 2>/dev/null; then pass "sudo works without a password prompt"; else fail "sudo asks for a password"; fi
 
