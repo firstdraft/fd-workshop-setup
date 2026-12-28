@@ -150,9 +150,11 @@ Build your own idea. No idea yet? Step 9 has a family social network you can bui
     ```text
     Walk me through First deploy in DEPLOY.md. Help me put this app on Render Free with a Neon Free database.
     ```
-    Create the Neon project and choose a Render Hobby workspace. Authorize the private repository and create
-    the Blueprint in Render's dashboard. Enter the Neon connection as `DATABASE_URL` and any other settings
-    your app needs in the Blueprint's private fields. Once it deploys, open the app and try one task.
+    Create the Neon project and choose a Render Hobby workspace. Authorize the private repository. Just before
+    creating the Blueprint in Render's dashboard, ask your agent to check the latest commit on `main` as
+    **First deploy** describes. If any checks are missing, running or failing, wait and ask for help.
+    Once the checks pass, create the Blueprint. Enter the Neon connection as `DATABASE_URL` and any other
+    settings your app needs in the Blueprint's private fields. Once it deploys, open the app and try one task.
 15. Try your app on a phone, in your browser:
     ```text
     Help me preview the iPhone app in Revyl using IOS_PREVIEW.md.

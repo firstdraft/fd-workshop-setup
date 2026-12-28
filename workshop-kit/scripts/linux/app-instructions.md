@@ -87,9 +87,12 @@ provider's private fields. Keep values out of chat, command output, and Git.
 - If Android shows "Update Required", stop the device and tell the user. Never sign in to Google Play.
 
 ## Deploying to Render
-- In the workshop, follow **First deploy** in the app's `DEPLOY.md`. Use Render's dashboard to authorize the
-  private repository and create the Blueprint. Confirm the service is **Free**. Use a Neon Free project with
-  the PostgreSQL version and region named in that guide. The user enters the direct connection as
+- Immediately before creating the service in the dashboard or CLI, check the newest commit on `main` as
+  **First deploy** in the app's `DEPLOY.md` describes. Stop if any checks are missing, running or failing.
+  Keep `main` unchanged until the service is set to wait for checks.
+- In the workshop, use Render's dashboard to authorize the private repository and create the Blueprint.
+  Confirm the service is **Free**. Use a Neon Free project with the PostgreSQL version and region named in
+  `DEPLOY.md`. The user enters the direct connection as
   `DATABASE_URL` in the Blueprint, along with any prompted app settings from the reviewed Setup list.
 - Use the app's Hobby workspace or choose a new one when available. If Render offers a paid workspace because
   the Hobby workspace limit was reached, use an existing Hobby workspace and explain that free hours are
