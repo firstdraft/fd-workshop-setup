@@ -35,6 +35,7 @@ while ($true) {
 
     switch ($next) {
         'STOP_WINDOWS_TOO_OLD' { Stop-Here 'This version of Windows is too old. Install all Windows updates (Settings > Windows Update), restart, then run this again.' }
+        'STOP_INCOMPLETE' { Stop-Here 'The Ubuntu checks did not finish. Run this again. If it happens twice, ask the instructor.' }
         'STOP_LOW_DISK' { Stop-Here "Free up at least $MinimumFreeGB GB of disk space, then run this again." }
         'STOP_NESTED_VIRTUALIZATION' { Stop-Here 'This Windows is a virtual machine. Turn on nested virtualization in the host software, or ask the instructor.' }
         'RESTART' { Stop-Here 'Save your work and restart the computer (Start > Power > Restart). Then double-click "Setup WSL without Claude.cmd" again.' }

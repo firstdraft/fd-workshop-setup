@@ -297,12 +297,13 @@ check_all() {
     for item in $ITEMS; do
         run_check "$item" || missing=$((missing + 1))
     done
+    if [ "$1" = check ]; then echo "[CHECKED] $ITEMS"; fi
     return "$missing"
 }
 
 case "${1:-}" in
     check)
-        check_all
+        check_all "$1"
         ;;
     apply)
         # A subshell with -e so the first failing command stops. (Not inside
@@ -312,7 +313,7 @@ case "${1:-}" in
             echo "[FAIL] handoff could not be completed"
             exit 1
         fi
-        check_all
+        check_all "$1"
         ;;
     *)
         echo "usage: handoff.sh check all | handoff.sh apply"

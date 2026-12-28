@@ -79,6 +79,10 @@ recommendations). Do not delete files yourself.
 **STOP_NESTED_VIRTUALIZATION**: Windows is running inside a virtual machine
 (for example Parallels on a Mac). Get the instructor.
 
+**STOP_INCOMPLETE**: a check inside Ubuntu did not finish. Run
+`check-status.ps1` once more. If it stops again, show the failed check
+to the instructor before installing anything or creating the app folder.
+
 **ENABLE_VIRTUALIZATION**: virtualization is off in the BIOS. This is the
 most delicate step:
 1. Explain: the laptop will restart into a settings screen (the BIOS), where
@@ -138,7 +142,8 @@ GitHub steps to set Git identity and check the key before publishing.
 **HANDOFF**: the last step here.
 1. Run `verify.ps1`. On `NOT READY`, use the troubleshooting table below and
    do not continue.
-2. On `RESULT: READY`, ask what they want to call the app they will build.
+2. Only after exit code 0 and `RESULT: READY`, ask what they want to call
+   the app they will build. If the report is missing, run status again.
    Suggest `firstdraft-workshop`; any name of lowercase letters, numbers and
    dashes works (turn "My Cool App" into `my-cool-app` and confirm it).
 3. Run `handoff.ps1 -AppName "<name>"`. It creates `/home/appdev/<name>` in
@@ -243,6 +248,9 @@ bash scripts/mac/setup.sh <step>
 
 ### What to do for each NEXT STEP
 
+If a check did not finish, run `status` once more. If it stops again,
+show the failed check to the instructor before continuing.
+
 **STOP_LOW_DISK**: the Mac needs 10 GB free. Help them free space: they
 empty the Trash themselves, and System Settings > General > Storage shows
 what is large. Do not delete files yourself.
@@ -286,9 +294,9 @@ for workshop projects and check the key before publishing.
 **HANDOFF**:
 1. Run `verify`. On `NOT READY`, use the troubleshooting table and do not
    continue.
-2. On `RESULT: READY`, ask where they want to keep their workshop
-   projects, suggesting `~/appdev` (an `appdev` folder in their home
-   folder). Include this warning in the question: *"Don't choose a folder
+2. Only after exit code 0 and `RESULT: READY`, ask where they want to
+   keep their workshop projects, suggesting `~/appdev` (an `appdev` folder
+   in their home folder). Include this warning in the question: *"Don't choose a folder
    inside Dropbox, iCloud (including Desktop and Documents, if iCloud syncs
    them), Google Drive or OneDrive. Syncing corrupts git repositories and
    fights with the many files an app writes, and GitHub is your backup

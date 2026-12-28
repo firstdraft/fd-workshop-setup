@@ -237,6 +237,10 @@ Symptoms and their fixes, including this rehearsal's, are in
   updates, Ubuntu links both Skills from the plugin's package, and an earlier
   kit's packages go. Run it from the repository's root with
   `docker run --rm -v "$PWD":/repo:ro node:24-bookworm bash /repo/test/plugin-install.sh`.
+- Run `/bin/bash test/mac-readiness.sh` and `pwsh -NoProfile -File test/windows-readiness.ps1`
+  to check interruptions, missing tools and retries. Both use a temporary kit
+  with stand-ins for system checks and installers. The Windows workflow also
+  runs the second script under Windows PowerShell 5.1.
 - The Windows setup workflow runs `test/windows-exit-codes.ps1` in Windows
   PowerShell 5.1. It checks child output, BIOS routing in `Setup WSL without
   Claude.cmd`, and the WSL and BIOS scripts' exit codes after an administrator

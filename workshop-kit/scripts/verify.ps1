@@ -13,7 +13,7 @@ $failures = 0
 $lines.Add('=== Windows ===')
 $status = Get-SetupStatus
 foreach ($check in $status.Checks) {
-    # The handoff happens after verification, so it does not count here.
+    # Missing handoff items are expected here. An interrupted check still counts.
     if ($check.Id -eq 'handoff') { continue }
     $lines.Add((Write-Check $check.Status $check.Name $check.Detail))
     if ($check.Status -eq 'FAIL') { $failures++ }
@@ -24,12 +24,22 @@ $lines.Add("=== Inside $DistroName ===")
 if ((Get-WslDistros) -contains $DistroName) {
     $linux = Invoke-LinuxScript -Path (Join-Path $PSScriptRoot 'linux\verify.sh') -TimeoutSec 180
     foreach ($line in ($linux.Output -split "`n")) { $lines.Add($line.TrimEnd()) }
-    if ($linux.ExitCode -ne 0) { $failures++ }
+    if ($linux.TimedOut -or $linux.ExitCode -ne 0 -or
+        $linux.Output -match '(?m)^\[FAIL\]' -or $linux.Output -cnotmatch '(?m)^\[CHECKED\] system\r?$') {
+        $lines.Add('[FAIL] Ubuntu verification failed or was interrupted.')
+        $failures++
+    }
 
     foreach ($phase in @(@('Development tools', 'tools.sh'), @('Git and SSH', 'configure.sh'))) {
         $lines.Add('')
         $lines.Add("=== $($phase[0]) ===")
-        foreach ($item in @(Get-LinuxChecks $phase[1])) {
+        $items = @(Get-LinuxChecks $phase[1])
+        if ($items.Count -eq 0) {
+            $lines.Add("[FAIL] $($phase[0]) check interrupted. Run check-status.ps1 again.")
+            $failures++
+        }
+        foreach ($item in $items) {
+            if ($item.Status -eq 'FAIL') { $failures++ }
             $lines.Add(('[{0}] {1}: {2}' -f $item.Status, $item.Name, $item.Detail))
         }
     }

@@ -98,6 +98,9 @@ exit ([int]$env:KIT_TEST_BIOS_CODE)
 '@
 
         $launch = '/d /c call "Setup WSL without Claude.cmd"'
+        Assert-Run $env:ComSpec $launch @{ KIT_TEST_STEPS = 'STOP_INCOMPLETE,DONE' } 1 @(
+            'The Ubuntu checks did not finish'
+        ) 'All done!'
         Assert-Run $env:ComSpec $launch @{ KIT_TEST_STEPS = 'INSTALL_WSL,SETUP_UBUNTU,INSTALL_TOOLS,CONFIGURE,HANDOFF,DONE' } 0 @(
             'Child progress: install-wsl', 'Child progress: setup-ubuntu', 'Child progress: install-tools',
             'Child progress: configure', 'Child progress: verify', 'Child progress: handoff',

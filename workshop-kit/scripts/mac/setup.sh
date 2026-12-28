@@ -34,9 +34,28 @@ INTERACTIVE="xcode-clt homebrew"
 
 stamp() { date +%Y%m%d-%H%M%S; }
 
-# Runs '<script> check all' and prints its [PASS]/[FAIL] lines.
+# A completed check exits with the number missing. A crashed script can
+# leave just a few passing lines, so match the full list before using it.
 checks() {
-    bash "$LINUX/$1" check all 2>&1 | grep -E '^\[(PASS|FAIL)\] '
+    local output code results
+    output=$(bash "$LINUX/$1" check all 2>&1)
+    code=$?
+    results=$(printf '%s\n' "$output" | awk -v code="$code" '
+        /^\[(PASS|FAIL)\] [a-z-]+:/ {
+            if (expected) exit 1
+            name = $2
+            sub(/:.*/, "", name)
+            names = names " " name
+            if ($1 == "[FAIL]") missing++
+            print
+        }
+        /^\[CHECKED\] / { if (expected) exit 1; expected = $0 }
+        END { if (!names || expected != "[CHECKED]" names || code != missing + 0) exit 1 }
+    ') || {
+        echo "[FAIL] $1 did not finish checking. Run setup.sh status again." >&2
+        return 1
+    }
+    printf '%s\n' "$results"
 }
 
 # Prints the names of the [FAIL] items in checks output.
@@ -62,7 +81,7 @@ status() {
 
     echo ""
     echo "=== Development tools ==="
-    tools=$(checks tools.sh)
+    tools=$(checks tools.sh) || return 1
     printf '%s\n' "$tools"
     failing=$(printf '%s\n' "$tools" | failed | tr '\n' ' ')
 
@@ -73,11 +92,11 @@ status() {
         *)
             echo ""
             echo "=== Git and SSH ==="
-            configure=$(checks configure.sh)
+            configure=$(checks configure.sh) || return 1
             printf '%s\n' "$configure"
             echo ""
             echo "=== Handoff ==="
-            handoff=$(checks handoff.sh)
+            handoff=$(checks handoff.sh) || return 1
             printf '%s\n' "$handoff"
             ;;
     esac
@@ -121,15 +140,16 @@ install_homebrew() {
             bash "$LINUX/tools.sh" install "$component" 2>&1 | tee "$LOG_DIR/tools-$component-$(stamp).log"
             [ "${PIPESTATUS[0]}" -eq 0 ] || { echo ""; echo "STOPPED: $component is not installed (see above)."; return 1; }
         fi
-        bash "$LINUX/tools.sh" check "$component"
+        bash "$LINUX/tools.sh" check "$component" || return 1
     done
     echo ""
     echo "DONE: Homebrew and the Command Line Tools are installed. Next: run setup.sh status."
 }
 
 install_tools() {
-    local line name log
+    local line name log tools result code
     echo "=== Installing development tools ==="
+    tools=$(checks tools.sh) || return 1
     while IFS= read -r line; do
         name=$(printf '%s\n' "$line" | sed -E 's/^\[(PASS|FAIL)\] ([a-z-]+):.*/\2/')
         case "$line" in
@@ -143,18 +163,17 @@ install_tools() {
         echo "Installing $name ($(date +%H:%M:%S)) ..."
         log="$LOG_DIR/tools-$name-$(stamp).log"
         bash "$LINUX/tools.sh" install "$name" </dev/null >"$log" 2>&1
-        if [ $? -ne 0 ]; then
+        code=$?
+        # Installer diagnostics can follow the final component check.
+        result=$(grep -E "^\[(PASS|FAIL)\] $name:" "$log" | tail -n 1)
+        if [ "$code" -ne 0 ] || [[ "$result" != "[PASS] $name:"* ]]; then
             tail -n 25 "$log"
             echo ""
             echo "STOPPED: $name failed. Full output is in logs/. Run this step again to retry."
             return 1
         fi
-        # tools.sh ends with this component's [PASS] line, but installers' error
-        # output can come after normal output, so find the line.
-        grep -E "^\[(PASS|FAIL)\] $name:" "$log" | tail -n 1
-    done <<EOF
-$(checks tools.sh)
-EOF
+        echo "$result"
+    done <<< "$tools"
     echo ""
     echo "DONE: all development tools are installed. Next: run setup.sh status."
 }
@@ -167,18 +186,22 @@ configure() {
 }
 
 verify() {
-    local failures=0 log
+    local failures=0 log system
     log="$LOG_DIR/verify-$(stamp).txt"
     {
         echo "=== This Mac ==="
-        bash "$LINUX/verify.sh" || failures=$((failures + 1))
+        system=$(bash "$LINUX/verify.sh") || failures=$((failures + 1))
+        printf '%s\n' "$system"
+        if ! grep -qxF '[CHECKED] system' <<< "$system"; then
+            echo "[FAIL] Mac checks interrupted. Run setup.sh verify again."
+        fi
         echo ""
         echo "=== Development tools ==="
-        checks tools.sh
+        checks tools.sh || failures=$((failures + 1))
         echo ""
         echo "=== Git and SSH ==="
-        checks configure.sh
-    } > "$log" 2>&1
+        checks configure.sh || failures=$((failures + 1))
+    } > "$log" 2>&1 || return 1
     grep -q '^\[FAIL\]' "$log" && failures=$((failures + 1))
     echo "" >> "$log"
     if [ "$failures" -eq 0 ]; then echo "RESULT: READY" >> "$log"; else echo "RESULT: NOT READY" >> "$log"; fi

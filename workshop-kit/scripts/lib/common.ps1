@@ -248,15 +248,27 @@ function Get-DistroDefaultUser {
 }
 
 
-# Runs '<script> check all' for a script in scripts\linux (tools.sh,
-# configure.sh) and returns one object per item, in order.
+# Return one object per item in a complete Linux phase, in order.
 function Get-LinuxChecks {
     param([string]$Script)
     $result = Invoke-LinuxScript -Path (Join-Path $PSScriptRoot "..\linux\$Script") -ScriptArguments @('check', 'all') -TimeoutSec 120
+    if ($result.TimedOut) { return }
+    # Buffer until the final list and exit code confirm a complete run.
+    $items = @()
+    $expected = ''
     foreach ($line in ($result.Output -split "`n")) {
-        if ($line -match '^\[(PASS|FAIL)\] ([a-z-]+): ?(.*)$') {
-            [pscustomobject]@{ Status = $Matches[1]; Name = $Matches[2]; Detail = $Matches[3].Trim() }
+        if ($line -cmatch '^\[(PASS|FAIL)\] ([a-z-]+): ?(.*)$') {
+            if ($expected) { return }
+            $items += [pscustomobject]@{ Status = $Matches[1]; Name = $Matches[2]; Detail = $Matches[3].Trim() }
         }
+        elseif ($line -cmatch '^\[CHECKED\] (.+)$') {
+            if ($expected) { return }
+            $expected = $Matches[1].TrimEnd()
+        }
+    }
+    $missing = @($items | Where-Object { $_.Status -eq 'FAIL' }).Count
+    if ($items.Count -gt 0 -and ($items.Name -join ' ') -ceq $expected -and $result.ExitCode -eq $missing) {
+        $items
     }
 }
 
@@ -266,7 +278,7 @@ function Get-PhaseCheck {
     param([string]$Id, [string]$Name, [string]$Script, [string]$DoneText)
     $items = @(Get-LinuxChecks $Script)
     $missing = @($items | Where-Object { $_.Status -eq 'FAIL' } | ForEach-Object { $_.Name })
-    if ($items.Count -eq 0) { return New-Check $Id $Name 'FAIL' 'could not be checked' }
+    if ($items.Count -eq 0) { return New-Check 'incomplete' $Name 'FAIL' 'check interrupted. Run check-status.ps1 again.' }
     if ($missing.Count -eq 0) { return New-Check $Id $Name 'PASS' "all $($items.Count) $DoneText" }
     New-Check $Id $Name 'FAIL' ('missing: ' + ($missing -join ', '))
 }
@@ -360,6 +372,7 @@ function Get-SetupStatus {
         elseif ($failed -contains 'virtualization') { if ($isVm) { 'STOP_NESTED_VIRTUALIZATION' } else { 'ENABLE_VIRTUALIZATION' } }
         elseif ($failed -contains 'vmp' -or $failed -contains 'hypervisor' -or $failed -contains 'wsl') { 'INSTALL_WSL' }
         elseif ($failed -contains 'distro' -or $failed -contains 'distro-version' -or $failed -contains 'user') { 'SETUP_UBUNTU' }
+        elseif ($failed -contains 'incomplete') { 'STOP_INCOMPLETE' }
         elseif ($failed -contains 'tools') { 'INSTALL_TOOLS' }
         elseif ($failed -contains 'configure') { 'CONFIGURE' }
         elseif ($failed -contains 'handoff') { 'HANDOFF' }
