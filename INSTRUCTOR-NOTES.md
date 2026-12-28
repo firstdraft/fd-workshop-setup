@@ -241,6 +241,10 @@ Symptoms and their fixes, including this rehearsal's, are in
   to check interruptions, missing tools and retries. Both use a temporary kit
   with stand-ins for system checks and installers. The Windows workflow also
   runs the second script under Windows PowerShell 5.1.
+- Run `/bin/bash test/verify-home.sh` on macOS or Ubuntu 24.04. It runs
+  the home write check with a temporary home and verifies that an existing
+  file or symbolic link survives. The Windows workflow exercises the Ubuntu
+  branch on Ubuntu 24.04.
 - The Windows setup workflow runs `test/windows-exit-codes.ps1` in Windows
   PowerShell 5.1. It checks child output, BIOS routing in `Setup WSL without
   Claude.cmd`, and the WSL and BIOS scripts' exit codes after an administrator
