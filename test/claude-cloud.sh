@@ -35,7 +35,9 @@ case ${1:-} in
     [[ $(bash "$kit/begin") == "$run" && $(<"$run/app-root") == "$app" ]]
     export XDG_CONFIG_HOME="$run/config" NODE_USE_ENV_PROXY=1
     helper="$run/plugin/skills/create-full-stack-app/scripts/firstdraft.sh"
-    [[ $(sh "$helper" --version) == 0.14.2 ]]
+    [[ $(sh "$helper" --version) == 0.14.3 ]]
+    test -s "$run/plugin/skills/maintain-app/SKILL.md"
+    [[ $(sh "$run/plugin/skills/maintain-app/scripts/firstdraft.sh" maintain --help) == *'--targets'* ]]
     sh "$helper" generate uuid
     ;;
 esac

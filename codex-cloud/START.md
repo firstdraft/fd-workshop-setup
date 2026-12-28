@@ -130,3 +130,13 @@ matching the kit's tool versions, run `begin` and `prepare` as above and follow
 Use the existing app’s code and sample data to develop locally. If the owner wants a new live link,
 sign in with their enabled account and use the app’s original Compilation. Restoring a preview requires
 no new interview or Compile.
+
+For a maintenance request on a monitored app, read `$run/plugin/skills/maintain-app/SKILL.md`.
+Export `XDG_CONFIG_HOME="$run/config"` and `NODE_USE_ENV_PROXY=1` in each shell. When the
+checkout has no First Draft files, the CLI can match the app by its GitHub remote. If the
+remote is missing, points to a proxy or matches several Projects, follow the Skill's
+`--targets` and `--project` steps. Keep the list private.
+
+This lookup needs CLI 0.14.3 or later. Reusing a runtime keeps its original CLI. If you need
+the lookup and have an older CLI, open the saved branch in a fresh cloud VM and run this
+kit's `begin` there. Leave the original runtime in place.

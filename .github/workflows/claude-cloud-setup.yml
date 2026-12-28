@@ -24,6 +24,6 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
-      - name: Verify the package integrity check and restart PostgreSQL
+      - name: Check integrity, install the published kit and restart PostgreSQL
         run: |
-          docker run --rm -v "$PWD":/kit:ro -u node node:24-bookworm bash /kit/test/claude-cloud.sh
+          docker run --rm -v "$PWD":/kit:ro -u node node:24-bookworm bash /kit/test/claude-cloud.sh --published

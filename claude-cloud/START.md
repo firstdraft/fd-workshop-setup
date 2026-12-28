@@ -137,3 +137,13 @@ checked-in sample data and choose the browser driver for this VM. Explain which 
 unpushed edits depended on the previous VM. If the learner wants a new live preview, use the existing app and its
 original Compilation, sign in as the authorized publisher, and follow the Skill to get a new link. Do not recompile
 an existing app to restore the preview.
+
+For a maintenance request on a monitored app, read `$run/plugin/skills/maintain-app/SKILL.md`.
+Export `XDG_CONFIG_HOME="$run/config"` and `NODE_USE_ENV_PROXY=1` in each shell. When the
+checkout has no First Draft files, the CLI can match the app by its GitHub remote. If the
+remote is missing, points to a proxy or matches several Projects, follow the Skill's
+`--targets` and `--project` steps. Keep the list private.
+
+This lookup needs CLI 0.14.3 or later. Reusing a runtime keeps its original CLI. If you need
+the lookup and have an older CLI, open the saved branch in a fresh cloud VM and run this
+kit's `begin` there. Leave the original runtime in place.

@@ -33,13 +33,13 @@ cp "$kit/prepare" "$kit/db" "$run/"
 cd "$run"
 mkdir plugin config
 curl --proto '=https' --proto-redir '=https' --retry 2 --max-time 60 -fsSL \
-  'https://registry.npmjs.org/@firstdraft.com/claude-code/-/claude-code-0.14.4.tgz' -o plugin.tgz
-echo '5bb5804b81edc1694677ab414fb569ff812abbc88530659e570bc9de5f69cb25  plugin.tgz' | sha256sum -c - >&2
+  'https://registry.npmjs.org/@firstdraft.com/claude-code/-/claude-code-0.14.5.tgz' -o plugin.tgz
+echo '2a7aea791dc5fa54c92d9927d7580b8b9fe3aca76236099058fb83dd2672be99  plugin.tgz' | sha256sum -c - >&2
 tar -xzf plugin.tgz -C plugin --strip-components=1
 export XDG_CONFIG_HOME="$run/config" NODE_USE_ENV_PROXY=1
 test -s plugin/skills/create-full-stack-app/SKILL.md
-test "$(sh plugin/skills/create-full-stack-app/scripts/firstdraft.sh --version)" = 0.14.2 || {
-  echo "Expected CLI 0.14.2." >&2
+test "$(sh plugin/skills/create-full-stack-app/scripts/firstdraft.sh --version)" = 0.14.3 || {
+  echo "Expected CLI 0.14.3." >&2
   exit 1
 }
 printf '%s\n' "$app" >app-root
