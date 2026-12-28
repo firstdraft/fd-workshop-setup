@@ -19,7 +19,9 @@ fi
 [[ "$message" == *"$run"* ]]
 export XDG_CONFIG_HOME="$run/config" NODE_USE_ENV_PROXY=1
 helper="$run/plugin/skills/create-full-stack-app/scripts/firstdraft.sh"
-[[ $(sh "$helper" --version) == 0.14.2 ]]
+[[ $(sh "$helper" --version) == 0.14.3 ]]
+test -s "$run/plugin/skills/maintain-app/SKILL.md"
+[[ $(sh "$run/plugin/skills/maintain-app/scripts/firstdraft.sh" maintain --help) == *'--targets'* ]]
 help=$(sh "$helper" preview --help)
 [[ "$help" == *'firstdraft preview stop'* ]]
 sh "$helper" generate uuid
